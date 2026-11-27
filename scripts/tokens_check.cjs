@@ -34,7 +34,7 @@ const usos = { sp: (css.match(/var\(--sp-/g) || []).length, fs: (css.match(/var\
 /* tetos: só podem descer. 29/10/2026: 133 fora da escala no jogo. nov/2026: 7, 9, 11 e 13px viraram
    var(--sp-*) (101 no jogo) e o painel entrou na conta. O 10px (o mais comum) fica para um lote próprio,
    porque mudar 2px em dezenas de lugares aparece na tela. */
-const TETO = { soltoComToken: 0, fsRemSolto: 0, soltoSemToken: 101, semCurva: 0,
+const TETO = { soltoComToken: 0, fsRemSolto: 0, soltoSemToken: 52, semCurva: 0,
   painelComToken: 0, painelFsRem: 0, painelSemToken: 26 };
 const medido = { soltoComToken, fsRemSolto, soltoSemToken, semCurva,
   painelComToken: painel.comToken, painelFsRem: painel.fsRem, painelSemToken: painel.semToken };
