@@ -31,16 +31,18 @@ Tudo sai de `download/conta-comigo/`. Os builds (`download/conta-comigo-pwa/` e 
 ```bash
 for f in download/conta-comigo/js/*.js download/conta-comigo/background.js; do node --check "$f"; done
 node --test tests/*.test.cjs        # motor: senha, backup, geradores, regras
+node --test --test-name-pattern="senha" tests/engine.test.cjs   # um teste só (ou trecho do nome)
 node scripts/i18n_check.cjs
 node scripts/sync_check.cjs
 python scripts/build_packages.py && python scripts/build_pwa.py
 python scripts/scan_csp.py          # CSP: sem script/evento inline, javascript: ou eval
 node scripts/a11y_check.cjs         # axe; precisa de playwright e axe-core
 node scripts/contrast_check.cjs     # contraste nos 7 temas e no alto contraste: texto em degradê, anel da dica, foco e bordas do alto contraste
+node scripts/pages_check.cjs        # telas e nome acessível dos botões (roda no CI)
 node scripts/pwa_check.cjs          # PWA: instalar, offline e convite no Android e no iPhone (CC_ENGINE=webkit para o motor do Safari)
 node scripts/resp_check.cjs         # 8 aparelhos × 15 telas
 node scripts/tokens_check.cjs       # espaço e fonte (style.css e painel): usar var(--sp-*) e var(--fs-*); valor fora da escala não pode aumentar
 CC_TEXTO=200 node scripts/resp_check.cjs
 python scripts/build_android_www.py && node scripts/app_check.cjs   # apps: Voltar, backup nativo, barras
 ```
-Ao refatorar CSS, tire capturas antes e compare depois: `node scripts/visual_diff.cjs salvar <pasta>` e `comparar <pasta>` (não roda no CI). O CI (`.github/workflows/ci.yml`) roda o resto. O Playwright do CI usa a localidade en-US, então teste também em inglês: os textos ficam mais longos.
+Ao refatorar CSS, tire capturas antes e compare depois: `node scripts/visual_diff.cjs salvar <pasta>` e `comparar <pasta>` (não roda no CI). O CI (`.github/workflows/ci.yml`) roda o resto e exige 85% de cobertura de linhas em `engine.js`: teste o motor junto com a mudança. O Playwright do CI usa a localidade en-US, então teste também em inglês: os textos ficam mais longos.
