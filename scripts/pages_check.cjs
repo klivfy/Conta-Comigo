@@ -23,7 +23,7 @@ function serve() {
     const srv = http.createServer((req, res) => {
       const rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'game.html';
       const file = path.join(SRC, rel);
-      if (!file.startsWith(SRC)) { res.writeHead(403); res.end(); return; }
+      if (!file.startsWith(SRC + path.sep)) { res.writeHead(403); res.end(); return; }
       fs.readFile(file, (err, buf) => {
         if (err) { res.writeHead(404); res.end(); return; }
         res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
@@ -109,8 +109,11 @@ function serve() {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(base + 'game.html'); await page.waitForTimeout(900);
     await page.evaluate(() => { P().stars = 120; saveState(); renderHome(); });
-    const pn = await page.evaluate(() => { const b = document.getElementById('play-now'); return b ? { label: b.getAttribute('aria-label'), h: b.getBoundingClientRect().height } : null; });
-    ok(!!pn && pn.h >= 44 && /Jogar agora/.test(pn.label), 'home: cartão "Jogar agora" existe, alvo >= 44px ("' + (pn && pn.label) + '")');
+    const pn = await page.evaluate(() => { const b = document.getElementById('play-now'); return b ? { h: b.getBoundingClientRect().height } : null; });
+    // nov/2026: o nome acessível vem do texto visível (sem aria-label), então lê o nome calculado pelo navegador
+    // (árvore de acessibilidade). Exige "Jogar agora" + o modo, com espaço: se os blocos colarem ou o modo sumir, falha.
+    if (pn) pn.label = ((await page.locator('#play-now').ariaSnapshot()).match(/button "([^"]*)"/) || [])[1] || null;
+    ok(!!pn && pn.h >= 44 && /^Jogar agora \S+/.test(pn.label || ''), 'home: cartão "Jogar agora" existe, nome acessível com o modo, alvo >= 44px ("' + (pn && pn.label) + '")');
     await page.click('#play-now'); await page.waitForTimeout(500);
     ok(await page.evaluate(() => document.getElementById('screen-game').classList.contains('active')), 'home: "Jogar agora" abre uma rodada');
     // responde tudo: a primeira conta errada de propósito, para a ficha de revisão por voz
