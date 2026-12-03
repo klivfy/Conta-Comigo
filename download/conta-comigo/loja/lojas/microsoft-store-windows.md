@@ -1,6 +1,6 @@
-# Microsoft Store (Windows 10/11) — Conta Comigo 2.8.0
+# Microsoft Store (Windows 10/11) — Conta Comigo 2.8.1
 
-Painel: <https://partner.microsoft.com/dashboard/apps-and-games/overview> · Pacote: o `.msix`/`.appx` gerado por **Actions → Windows (Electron)** (`conta-comigo-windows-2.8.0-x64-loja.appx`), não o instalador NSIS.
+Painel: <https://partner.microsoft.com/dashboard/apps-and-games/overview> · Pacote: o `.msix`/`.appx` gerado por **Actions → Windows (Electron)** (`conta-comigo-windows-2.8.1-x64-loja.appx`), não o instalador NSIS.
 
 ## Antes de enviar o pacote
 
@@ -101,7 +101,7 @@ Matemática de brincar para crianças de 4 a 8 anos: contar, somar, comparar, di
 **Novidades desta versão (≤ 1500):** _(458 caracteres)_
 
 ```text
-Novidades da 2.8.0: botão Jogar agora na tela inicial, com a sugestão do dia; boas-vindas com o nome da criança falado na primeira abertura; no fim da rodada, quantas estrelas faltam para o mascote mudar; a loja mostra primeiro o que já é da criança; missões e conquistas dizem o objetivo ao toque; no modo Contar, arraste o objeto para a cesta; no painel dos responsáveis, resumo da semana e backup que mostra o que será restaurado, com desfazer por 7 dias.
+Novidades da 2.8.1: acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
 ```
 
 **Notas para a certificação (≤ 2000):** _(796 caracteres)_
@@ -172,7 +172,7 @@ Playful math for children aged 4 to 8: counting, addition, comparing, money and 
 **Novidades desta versão (≤ 1500):** _(474 caracteres)_
 
 ```text
-What's new in 2.8.0: a Play now button on the home screen, with today's suggestion; a spoken welcome with the child's name on first launch; at the end of a round, how many stars are left before the mascot changes; the shop shows first what the child already owns; missions and achievements say their goal when tapped; in Count mode, drag the object into the basket; in the parents' panel, a weekly summary and a backup that shows what will be restored, with undo for 7 days.
+What's new in 2.8.1: accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
 ```
 
 **Notas para a certificação (≤ 2000):** _(790 caracteres)_
@@ -243,7 +243,7 @@ Matemática lúdica para niños de 4 a 8 años: contar, sumar, comparar, dinero 
 **Novidades desta versão (≤ 1500):** _(532 caracteres)_
 
 ```text
-Novedades de la 2.8.0: botón Jugar ya en la pantalla de inicio, con la sugerencia del día; bienvenida con el nombre de la niña o niño dicho en voz alta en la primera apertura; al final de la ronda, cuántas estrellas faltan para que cambie la mascota; la tienda muestra primero lo que ya tiene; las misiones y los logros dicen su objetivo al tocarlos; en el modo Contar, arrastra el objeto a la cesta; en el panel de familiares, resumen de la semana y copia de seguridad que muestra lo que se restaurará, con deshacer durante 7 días.
+Novedades de la 2.8.1: accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
 ```
 
 **Notas para a certificação (≤ 2000):** _(851 caracteres)_

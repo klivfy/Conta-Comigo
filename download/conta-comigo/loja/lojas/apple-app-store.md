@@ -1,6 +1,6 @@
-# Apple App Store (iPhone e iPad): Conta Comigo 2.8.0
+# Apple App Store (iPhone e iPad): Conta Comigo 2.8.1
 
-Painel: <https://appstoreconnect.apple.com> · Pacote: *Archive* do Xcode do projeto `native/ios` (ou um job de CI com assinatura, que ainda não existe) enviado ao TestFlight. Identificador `com.klivfy.conta.comigo.matematica`, versão **2.8.0**, build **1**, iOS **15.0** ou mais novo, iPhone e iPad. O jogo vai dentro do app: não depende do site no ar.
+Painel: <https://appstoreconnect.apple.com> · Pacote: *Archive* do Xcode do projeto `native/ios` (ou um job de CI com assinatura, que ainda não existe) enviado ao TestFlight. Identificador `com.klivfy.conta.comigo.matematica`, versão **2.8.1**, build **1**, iOS **15.0** ou mais novo, iPhone e iPad. O jogo vai dentro do app: não depende do site no ar.
 
 ## Bloqueios antes de enviar (leia primeiro)
 
@@ -108,7 +108,7 @@ crianças,contar,somar,subtrair,educativo,pré-escola,números,tabuada,dinheiro,
 **Novidades desta versão (≤ 4000):** _(451 caracteres; na primeira versão do app a Apple não mostra este campo)_
 
 ```text
-Novidades da 2.8.0: botão Jogar agora na tela inicial, com a sugestão do dia; boas-vindas com o nome da criança falado; quantas estrelas faltam para o mascote mudar; a loja mostra primeiro o que já é da criança; missões e conquistas dizem o objetivo ao toque; no modo Contar, arraste o objeto para a cesta; no painel dos responsáveis, resumo da semana e backup com prévia e desfazer. No iPhone, vibração leve ao acertar (pode ser desligada no painel).
+Novidades da 2.8.1: acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
 ```
 
 
@@ -169,7 +169,7 @@ kids,counting,addition,subtraction,educational,preschool,numbers,money,times tab
 **Novidades desta versão (≤ 4000):** _(471 caracteres; na primeira versão do app a Apple não mostra este campo)_
 
 ```text
-What's new in 2.8.0: a Play now button on the home screen, with today's suggestion; a spoken welcome with the child's name; stars left before the mascot changes; the shop shows first what the child already owns; missions and achievements say their goal when tapped; in Count mode, drag the object into the basket; in the parents' panel, a weekly summary and a backup with preview and undo. On iPhone, a light vibration on correct answers (can be turned off in the panel).
+What's new in 2.8.1: accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
 ```
 
 
@@ -230,7 +230,7 @@ niños,contar,sumar,restar,educativo,preescolar,números,tablas,dinero,infantil,
 **Novidades desta versão (≤ 4000):** _(500 caracteres; na primeira versão do app a Apple não mostra este campo)_
 
 ```text
-Novedades de la 2.8.0: botón Jugar ya en la pantalla de inicio, con la sugerencia del día; bienvenida con el nombre dicho en voz alta; cuántas estrellas faltan para que cambie la mascota; la tienda muestra primero lo que ya tiene; misiones y logros dicen su objetivo al tocarlos; en el modo Contar, arrastra el objeto a la cesta; en el panel de familiares, resumen de la semana y copia de seguridad con vista previa y deshacer. En iPhone, vibración suave al acertar (se puede desactivar en el panel).
+Novedades de la 2.8.1: accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
 ```
 
 
