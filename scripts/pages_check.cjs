@@ -111,8 +111,9 @@ function serve() {
     await page.evaluate(() => { P().stars = 120; saveState(); renderHome(); });
     const pn = await page.evaluate(() => { const b = document.getElementById('play-now'); return b ? { h: b.getBoundingClientRect().height } : null; });
     // nov/2026: o nome acessível vem do texto visível (sem aria-label), então lê o nome calculado pelo navegador
-    if (pn) pn.label = (await page.getByRole('button', { name: /Jogar agora/ }).count()) === 1 ? 'Jogar agora' : null;
-    ok(!!pn && pn.h >= 44 && /Jogar agora/.test(pn.label), 'home: cartão "Jogar agora" existe, alvo >= 44px ("' + (pn && pn.label) + '")');
+    // (árvore de acessibilidade). Exige "Jogar agora" + o modo, com espaço: se os blocos colarem ou o modo sumir, falha.
+    if (pn) pn.label = ((await page.locator('#play-now').ariaSnapshot()).match(/button "([^"]*)"/) || [])[1] || null;
+    ok(!!pn && pn.h >= 44 && /^Jogar agora \S+/.test(pn.label || ''), 'home: cartão "Jogar agora" existe, nome acessível com o modo, alvo >= 44px ("' + (pn && pn.label) + '")');
     await page.click('#play-now'); await page.waitForTimeout(500);
     ok(await page.evaluate(() => document.getElementById('screen-game').classList.contains('active')), 'home: "Jogar agora" abre uma rodada');
     // responde tudo: a primeira conta errada de propósito, para a ficha de revisão por voz

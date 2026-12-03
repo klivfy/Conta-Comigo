@@ -85,8 +85,11 @@ function medirTextos() {
     else { let op = 1; for (let e = el; e; e = e.parentElement) op *= +getComputedStyle(e).opacity; const c = P(cs.color); c.a *= op; cores = [c]; }
     let pior = 99;
     for (const b of fundos(el)) for (const f of cores) pior = Math.min(pior, cr(sobre(f, b), b));
+    // degradê sem nenhuma cor rgb()/rgba() reconhecida: não deu para medir, e isso é falha (não aprovação)
+    const semCor = degrade && !cores.length;
+    if (semCor) pior = 0;
     if (pior < min) {
-      const k = nome(el) + (degrade ? ' [degradê]' : '');
+      const k = nome(el) + (degrade ? ' [degradê' + (semCor ? ' sem cor reconhecida, não medido' : '') + ']' : '');
       if (!ruins[k] || ruins[k].r > pior) ruins[k] = { r: +pior.toFixed(2), min, texto: proprio.slice(0, 30) };
     }
   }
@@ -97,23 +100,33 @@ function medirTextos() {
    controle. Sem seletor, mede o elemento com foco; com seletor, liga a dica nele. */
 function medirAnel(sel) {
   const P = (c) => (c.match(/[\d.]+/g) || []).map(Number);
-  const hex = (h) => { h = h.trim().replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16)); };
+  // aceita #rgb e #rrggbb (o alto contraste usa #000, que antes virava NaN e passava calado)
+  const hex = (h) => { h = h.trim().replace('#', ''); if (h.length === 3) h = [...h].map((x) => x + x).join('');
+    return [0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16)); };
   const lum = (c) => { const v = c.slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
     return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
   const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
   const b = sel ? document.querySelector(sel) : document.activeElement;
   if (!b || b === document.body) return null;
   if (sel) b.classList.add('hint');
-  const cor = P(getComputedStyle(b).outlineColor);
+  const ocs = getComputedStyle(b);
+  // sem anel (outline none ou menos de 2px) não há o que medir: o navegador ainda devolve uma
+  // outlineColor (a cor do texto), e o contraste dela daria falsa aprovação. Devolve 0 = falha.
+  const semAnel = ocs.outlineStyle === 'none' || !(parseFloat(ocs.outlineWidth) >= 2);
+  const cor = P(ocs.outlineColor);
   let fundo = null;
   for (let e = b.parentElement; e; e = e.parentElement) {
     const m = P(getComputedStyle(e).backgroundColor);
     if (m.length === 3 || (m.length > 3 && m[3] >= 1)) { fundo = [m]; break; }
   }
   const bs = getComputedStyle(document.body);
-  const fundos = fundo || ['--bg-a', '--bg-b', '--bg-c'].map((k) => hex(bs.getPropertyValue(k)));
+  // só os tokens em hex; outro formato (rgb(), oklch(), var()) não é lido e o resultado seria NaN
+  const reserva = ['--bg-a', '--bg-b', '--bg-c'].map((k) => bs.getPropertyValue(k)).filter((v) => v.trim().startsWith('#')).map(hex);
+  const fundos = fundo || reserva;
   if (sel) b.classList.remove('hint');
-  return +Math.min(...fundos.map((f) => cr(cor, f))).toFixed(2);
+  if (semAnel || !fundos.length) return 0;
+  const pior = Math.min(...fundos.map((f) => cr(cor, f)));
+  return Number.isFinite(pior) ? +pior.toFixed(2) : 0; // NaN conta como falha, não como aprovação
 }
 
 /* Roda dentro da página (só no alto contraste): borda dos controles e dos pontos de
@@ -191,7 +204,7 @@ function medirLimites() {
       if (modo === 'hc') anotar(onde('inicio'), await page.evaluate(medirLimites));
       await page.keyboard.press('Tab');
       const foco = await page.evaluate(medirAnel, null);
-      if (foco === null || foco < 3) falhas.push(onde('inicio') + ' · anel de foco do teclado ' + foco + ':1 (mínimo 3) contra o fundo');
+      if (foco === null || foco < 3) falhas.push(onde('inicio') + ' · anel de foco do teclado ' + foco + ':1 (mínimo 3; 0 = sem anel visível ou fundo não medido)');
       await page.click('#btn-shop'); await page.waitForTimeout(250);
       anotar(onde('loja'), await page.evaluate(medirTextos));
       if (modo === 'hc') anotar(onde('loja'), await page.evaluate(medirLimites));
@@ -203,7 +216,7 @@ function medirLimites() {
       anotar(onde('rodada'), await page.evaluate(medirTextos));
       if (modo === 'hc') anotar(onde('rodada'), await page.evaluate(medirLimites));
       const dica = await page.evaluate(medirAnel, '#answers .ans');
-      if (dica !== null && dica < 3) falhas.push(onde('rodada') + ' · anel da dica (.ans.hint) ' + dica + ':1 (mínimo 3) contra o fundo');
+      if (dica !== null && dica < 3) falhas.push(onde('rodada') + ' · anel da dica (.ans.hint) ' + dica + ':1 (mínimo 3; 0 = sem anel visível ou fundo não medido)');
 
       await page.goto(base + 'options.html'); await page.waitForTimeout(600);
       const q = await page.evaluate(() => document.getElementById('gc-adult-q').textContent);
