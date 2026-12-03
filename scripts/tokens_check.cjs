@@ -28,8 +28,10 @@ const jogo = contar(css), painel = contar(cssPainel);
 const soltoSemToken = jogo.semToken, soltoComToken = jogo.comToken, fsRemSolto = jogo.fsRem;
 /* v2.7.3: toda transition de transform/box-shadow/opacity precisa de curva (var(--ease-*), linear ou ease) */
 let semCurva = 0;
-for (const t of css.match(/transition\s*:[^;}]+/g) || []) if (!/ease|linear/.test(t) && /transform|box-shadow|opacity/.test(t)) semCurva++;
-const usos = { sp: (css.match(/var\(--sp-/g) || []).length, fs: (css.match(/var\(--fs-/g) || []).length };
+/* nov/2026: o <style> do painel entra também na conta de curva e de usos de token */
+const tudo = css + '\n' + cssPainel;
+for (const t of tudo.match(/transition\s*:[^;}]+/g) || []) if (!/ease|linear/.test(t) && /transform|box-shadow|opacity/.test(t)) semCurva++;
+const usos = { sp: (tudo.match(/var\(--sp-/g) || []).length, fs: (tudo.match(/var\(--fs-/g) || []).length };
 
 /* tetos: só podem descer. 29/10/2026: 133 fora da escala no jogo. nov/2026: 7, 9, 11 e 13px viraram
    var(--sp-*) (101 no jogo) e o painel entrou na conta. O 10px (o mais comum) fica para um lote próprio,

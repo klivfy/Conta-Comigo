@@ -23,7 +23,7 @@ function serve() {
     const srv = http.createServer((req, res) => {
       const rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'game.html';
       const file = path.join(SRC, rel);
-      if (!file.startsWith(SRC)) { res.writeHead(403); res.end(); return; }
+      if (!file.startsWith(SRC + path.sep)) { res.writeHead(403); res.end(); return; }
       fs.readFile(file, (err, buf) => {
         if (err) { res.writeHead(404); res.end(); return; }
         res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });

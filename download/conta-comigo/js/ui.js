@@ -342,7 +342,8 @@ function renderModes() {
     html += '<button class="mode-card next-prize c-' + md.color + '" data-next="' + nx + '" aria-label="' +
       escHtml(t('next_prize') + ' ' + t('m_' + nx) + ' ' + have + ' / ' + md.unlock + ' ⭐ — ' + t('next_need', { n: md.unlock - have })) + '">' + // nov/2026: começa pelo texto visível (WCAG 2.5.3)
       '<span class="badge">' + t('next_prize') + '</span>' +
-      // espaço entre os blocos (o flex ignora no layout): sem ele o texto lido fica "Próximo prêmioFaltando0 / 10"
+      // espaço entre os blocos (o flex ignora no layout): o nome acessível vem do aria-label acima, mas o texto
+      // visível (innerText, que o controle por voz e a seleção usam) ficaria "Próximo prêmioFaltando0 / 10" sem ele
       ' <span class="mode-emoji">' + md.emoji + '<i aria-hidden="true">🔒</i></span>' +
       ' <span class="mode-name">' + t('m_' + nx) + '</span>' +
       '<span class="np-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +

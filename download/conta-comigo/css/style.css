@@ -395,9 +395,9 @@ body.calmo .obj.snap { transition: none; }
 .ans:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, .2); } /* aresta escura comum às 4 cores */
 .ans.good { background: var(--success-strong) !important; box-shadow: 0 6px 0 var(--success-strong-edge) !important; animation: pop .3s var(--ease-out); }
 .ans.bad { opacity: .45; animation: shake .4s; }
-.ans.hint { position: relative; outline: 4px solid var(--focus); outline-offset: 4px; box-shadow: 0 6px 0 var(--edge), 0 0 0 4px rgb(var(--glow)); }
+.ans.hint { position: relative; outline: 4px dashed var(--focus); outline-offset: 4px; box-shadow: 0 6px 0 var(--edge), 0 0 0 4px rgb(var(--glow)); }
 /* nov/2026: a dica era só um contorno amarelo (1,3:1 contra o fundo claro, abaixo dos 3:1 de indicador)
-   que pulsava. Agora: faixa amarela colada no botão, anel na cor da tinta por fora (≥10:1) e a lâmpada,
+   que pulsava. Agora: faixa amarela colada no botão, anel TRACEJADO na cor da tinta por fora (≥10:1; o foco do teclado é sólido, então os dois não se confundem) e a lâmpada,
    que continua visível com movimento reduzido. A lâmpada é enfeite: a voz e o balão já dizem a dica. */
 .ans.hint::before { content: '💡'; content: '💡' / ''; position: absolute; top: -16px; right: -12px; font-size: 26px; line-height: 1;
   pointer-events: none; z-index: 1; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25)); }
@@ -655,7 +655,7 @@ body.page-mode .ov-emoji { font-size: 72px; }
 
 /* modo alto contraste: reforço geral */
 body.hc .mode-card, body.hc .special-row button, body.hc .shop-item, body.hc .ach-card, body.hc .big-btn.alt, body.hc #btn-repeat { border: 2px solid var(--line); }
-body.hc .ans.hint { outline: 4px solid var(--focus); }
+body.hc .ans.hint { outline: 4px dashed var(--focus); }
 /* nov/2026: no alto contraste o fundo e o cartão são pretos, então os botões de ícone,
    as missões e os pontos de progresso sumiam (1:1). A borda branca os separa do fundo;
    o contrast_check mede isso (WCAG 1.4.11). O ponto atual e os feitos mantêm a cor. */
