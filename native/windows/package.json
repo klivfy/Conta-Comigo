@@ -86,8 +86,8 @@
       "category": "Education",
       "executableName": "conta-comigo-matematica",
       "synopsis": "Matemática de brincar para crianças",
-      "maintainer": "Klivfy Tecnologia",
-      "vendor": "Klivfy Tecnologia",
+      "maintainer": "Klivfy Tecnologia e Consultoria em TI LTDA",
+      "vendor": "Klivfy Tecnologia e Consultoria em TI LTDA",
       "artifactName": "conta-comigo-linux-${version}-${arch}.${ext}",
       "target": [
         {

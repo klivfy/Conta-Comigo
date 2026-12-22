@@ -26,3 +26,8 @@ Casca ArkTS que abre o jogo de dentro do pacote. **Nunca foi compilada.** Falta,
 3. **Backup:** salvar e restaurar arquivo não têm ponte nativa ainda; provavelmente não funcionam.
 4. Conta verificada no AppGallery Connect, certificado e perfil de assinatura (nunca no Git), gerar o
    `.app` e enviar.
+
+## Dados da empresa (cadastro nas lojas)
+
+Klivfy Tecnologia e Consultoria em TI LTDA · CNPJ 68.027.889/0001-34
+Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150

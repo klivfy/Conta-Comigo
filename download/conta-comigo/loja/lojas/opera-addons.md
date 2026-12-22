@@ -14,3 +14,8 @@ toda menção à nova aba**. Categoria: educação (ou a mais próxima que o pai
 Opera e no Opera GX, abra o jogo pelo ícone, ouça a voz e salve um backup.
 
 A revisão é manual e pode demorar. O código não é minificado, então não há fonte extra a enviar.
+
+## Dados da empresa (cadastro nas lojas)
+
+Klivfy Tecnologia e Consultoria em TI LTDA · CNPJ 68.027.889/0001-34
+Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150

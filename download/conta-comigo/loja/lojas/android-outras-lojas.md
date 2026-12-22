@@ -34,3 +34,8 @@ de campos e os tamanhos de imagem mudam de loja para loja: confira no painel de 
 
 **Antes de cada envio:** instale o APK num aparelho daquela marca e teste voz, Voltar, backup e os
 links do rodapé (o WebView do Fire OS e de alguns Huawei é mais antigo).
+
+## Dados da empresa (cadastro nas lojas)
+
+Klivfy Tecnologia e Consultoria em TI LTDA · CNPJ 68.027.889/0001-34
+Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150

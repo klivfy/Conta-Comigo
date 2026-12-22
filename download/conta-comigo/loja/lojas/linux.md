@@ -30,3 +30,8 @@ que exige provar o domínio `klivfy.com`.
 
 Testar num Ubuntu real a voz (depende do `speech-dispatcher` do sistema; sem ele o jogo fica mudo,
 mas jogável) e o backup.
+
+## Dados da empresa (cadastro nas lojas)
+
+Klivfy Tecnologia e Consultoria em TI LTDA · CNPJ 68.027.889/0001-34
+Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150
