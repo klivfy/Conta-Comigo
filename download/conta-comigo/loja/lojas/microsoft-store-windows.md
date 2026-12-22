@@ -20,7 +20,7 @@ Painel: <https://partner.microsoft.com/dashboard/apps-and-games/overview> · Pac
 | Arquitetura | x64 e ARM64 (envie os dois `.appx` na mesma submissão) |
 | Famílias de dispositivos | Windows 10 e 11 (área de trabalho) |
 | Idiomas do pacote | pt-BR, en-US, es-ES (já em `package.json` → `appx.languages`) |
-| Direitos autorais | © 2026 Klivfy Tecnologia |
+| Direitos autorais | © 2026 Klivfy Tecnologia e Consultoria em TI LTDA |
 | Requisitos de hardware | Nenhum mínimo especial; 4 GB de RAM recomendado |
 | Acessibilidade | Sim (alto contraste, teclado, zoom) |
 
