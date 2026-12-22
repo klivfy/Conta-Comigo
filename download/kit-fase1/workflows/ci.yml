@@ -31,7 +31,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: 'CSP (sem script inline, evento inline, javascript: ou eval)'
         run: python scripts/scan_csp.py
