@@ -7,7 +7,7 @@
 
 ```
 native/ios/
-├── package.json             Capacitor 8 + @capacitor/preferences + @capacitor-community/text-to-speech
+├── package.json             Capacitor 9 + @capacitor/preferences + @capacitor-community/text-to-speech
 ├── capacitor.config.json    appId com.klivfy.conta.comigo.matematica · webDir www
 ├── resources/icon-1024.png  ícone da App Store (gerado, RGB sem alfa)
 ├── www/                     o jogo (gerado; fora do Git)
@@ -23,7 +23,7 @@ O jogo é o mesmo motor de `download/conta-comigo/`. Dentro do app, `engine.js` 
 
 O backup de um clique do painel dos responsáveis continua disponível como cinto de segurança.
 
-## Gerar e abrir (precisa de Mac com Xcode 16+)
+## Gerar e abrir (precisa de Mac com Xcode 27+)
 
 ```bash
 python3 scripts/build_ios_www.py   # PWA → native/ios/www, ícone, splash e versão

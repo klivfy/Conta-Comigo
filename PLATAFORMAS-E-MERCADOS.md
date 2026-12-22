@@ -44,8 +44,8 @@ Detalhes em [`IDENTIFICADORES.md`](IDENTIFICADORES.md). Em resumo:
 | **Edge** | o mesmo zip | gerado pela Microsoft | igual ao Chrome | prontos nos 3 | Pronto para enviar |
 | **Firefox computador e Android** | `conta-comigo-firefox-2.8.0.zip` (event page, Firefox 128+) | `conta-comigo@klivfy.com` (fixo) | `_locales` nos 3 | prontos nos 3 | 2.6.1 já enviada; 2.8.0 pronta |
 | **Windows 10/11** | Electron 44: instalador NSIS, portátil e MSIX/APPX (x64) | `appId` = `com.klivfy.conta.comigo.matematica`; MSIX pela Partner Center | "Conta Comigo" (o pacote não traduz o nome; a listagem da loja traduz) | prontos nos 3 | Build verde; falta a identidade da Partner Center |
-| **Android (Google Play)** | Capacitor 8 com o jogo dentro do app, `.aab` minSdk 24 / target 36 | `com.klivfy.conta.comigo.matematica` | "Conta Comigo", "Count With Me" e "Cuenta Conmigo" (segue o idioma do aparelho) | prontos nos 3 | `.aab` gerado sem assinatura; falta a chave e o app novo no Console |
-| **iPhone e iPad** | Capacitor 8, iOS 15+, família 1,2 | `com.klivfy.conta.comigo.matematica` | "Conta Comigo" | não preparados | Compila no CI; falta conta Apple |
+| **Android (Google Play)** | Capacitor 9 com o jogo dentro do app, `.aab` minSdk 26 / target 37 | `com.klivfy.conta.comigo.matematica` | "Conta Comigo", "Count With Me" e "Cuenta Conmigo" (segue o idioma do aparelho) | prontos nos 3 | `.aab` gerado sem assinatura; falta a chave e o app novo no Console |
+| **iPhone e iPad** | Capacitor 9, iOS 16+, família 1,2 | `com.klivfy.conta.comigo.matematica` | "Conta Comigo" | não preparados | Compila no CI; falta conta Apple |
 | **Mac** | o app de iPad roda em Mac com Apple silicon | mesmo App ID | — | — | Possível sem código; não ligado |
 | **Web / PWA** | `download/conta-comigo-pwa/` e `web/index.html` (escolas) | URL | nos 3 | — | Pages desligado; o site não está no ar |
 | **Linux** | **nenhum** | regra pronta: Flatpak `com.klivfy.conta.comigo.matematica`, Snap `conta-comigo-matematica` | — | — | Não existe build |
