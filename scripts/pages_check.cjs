@@ -188,13 +188,8 @@ function serve() {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(base + 'game.html'); await page.waitForTimeout(900);
     await page.evaluate(() => { window.__said = []; const o = TTS.speak; TTS.speak = (t, x) => { window.__said.push(t); return o.call(TTS, t, x); }; });
-    await page.evaluate(() => { startRound('contar'); });
-    // garante pelo menos 4 objetos
-    for (let i = 0; i < 6; i++) {
-      const n = await page.evaluate(() => document.querySelectorAll('#visual .obj.tappable').length);
-      if (n >= 4) break;
-      await page.evaluate(() => { startRound('contar'); }); await page.waitForTimeout(200);
-    }
+    // 5 objetos fixos: com a quantidade sorteada, o teste falhava quando não saíam 4 ou mais
+    await page.evaluate(() => { const gerar = GENS.contar; GENS.contar = (nivel) => gerar(nivel, { n: 5 }); startRound('contar'); });
     await page.waitForTimeout(400);
     const total = await page.evaluate(() => document.querySelectorAll('#visual .obj.tappable').length);
     const bk = await page.evaluate(() => { const b = document.querySelector('#visual .basket'); const r = b.getBoundingClientRect(); return { w: r.width, h: r.height, label: b.getAttribute('aria-label') }; });
