@@ -35,7 +35,7 @@ O `node scripts/sync_check.cjs`, que roda no CI, falha se algum arquivo da tabel
 | Mac (futuro: Mac Catalyst) | `PRODUCT_BUNDLE_IDENTIFIER` | mesmo projeto Xcode | idem, com *Universal Purchase* (uma compra serve para todos os aparelhos Apple) |
 | Windows 10/11 (Electron) | `build.appId` (AppUserModelID) | `native/windows/package.json` | idem |
 | Linux (futuro: Flatpak, Flathub) | ID do app, arquivo `.desktop` e Metainfo | — | `com.klivfy.conta.comigo.matematica` |
-| Linux (futuro: Snap) | `name` | — | `conta-comigo-matematica` |
+| Linux (Snap) | `name` | — | `conta-comigo-matematica` |
 
 ## Exceções: IDs que a loja define ou que já não podem mudar
 

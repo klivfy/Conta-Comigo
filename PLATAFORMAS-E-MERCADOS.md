@@ -48,15 +48,9 @@ Detalhes em [`IDENTIFICADORES.md`](IDENTIFICADORES.md). Em resumo:
 | **iPhone e iPad** | Capacitor 8, iOS 15+, família 1,2 | `com.klivfy.conta.comigo.matematica` | "Conta Comigo" | não preparados | Compila no CI; falta conta Apple |
 | **Mac** | o app de iPad roda em Mac com Apple silicon | mesmo App ID | — | — | Possível sem código; não ligado |
 | **Web / PWA** | `download/conta-comigo-pwa/` e `web/index.html` (escolas) | URL | nos 3 | — | Pages desligado; o site não está no ar |
-| **Linux** | **nenhum** | regra pronta: Flatpak `com.klivfy.conta.comigo.matematica`, Snap `conta-comigo-matematica` | — | — | Não existe build |
+| **Linux** | Electron 44: AppImage, `.deb` e `.snap` (x64) | `conta-comigo-matematica` | "Conta Comigo" | prontos nos 3 | Builds no CI; falta enviar |
 
-**Linux em detalhe.** O código do Electron em `native/windows/main.js` não depende de Windows, então o mesmo projeto gera AppImage, `.deb`, `.rpm`, Flatpak e Snap pelo electron-builder. Faltam:
-
-1. Ícones PNG de 512 e 256 px (hoje só existe o `.ico`).
-2. Um alvo `linux` no `package.json`.
-3. Um job no CI.
-
-No Flathub, o ID `com.klivfy...` exige provar que a Klivfy controla o domínio `klivfy.com`, publicando um token em `https://klivfy.com/.well-known/org.flathub.VerifiedApps.txt`. Se esse domínio não for da Klivfy, o ID precisa usar um domínio que ela tenha. O Flathub não aceita mais apps novos com o prefixo `io.github`.
+**Atualização (22/12/2026):** Linux, Windows ARM64, pacote do Opera e roteiros das outras lojas em `download/conta-comigo/loja/lojas/`. O GitHub Pages está no ar. As seções 7 e 8 são o relatório de 28/10/2026.
 
 ## 4. Mercados por idioma
 

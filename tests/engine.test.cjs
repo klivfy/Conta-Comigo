@@ -889,3 +889,11 @@ test('backup hostil: pet, lastPlay e itens comprados não carregam HTML, e os le
   assert.equal(bom.lastPlay, '2026-10-30');
   assert.deepEqual(bom.owned, { themes: ['classico', 'neve'], hats: ['🕶️'], pets: ['fox', 'unicorn'] });
 });
+
+test('a casca do HarmonyOS libera os mesmos endereços oficiais do engine.js', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const raiz = path.join(__dirname, '..');
+  const urls = (file) => fs.readFileSync(path.join(raiz, file), 'utf8').split('LEGAL_URLS')[1].split('];')[0].match(/https:[^']+/g);
+  assert.deepStrictEqual(urls('native/harmonyos/entry/src/main/ets/pages/Index.ets'), urls('native/windows/main.js'));
+});
