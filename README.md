@@ -17,7 +17,7 @@
 | **Dinheiro e troco** | **Painel dos responsáveis** |
 | ![Dinheiro](download/conta-comigo/loja/capturas/captura-4-dinheiro.png) | ![Painel dos responsáveis](download/conta-comigo/loja/capturas/captura-6-painel-responsaveis.png) |
 
-**Desenvolvido por Klivfy Tecnologia** · trilíngue (PT/EN/ES) · funciona sem internet · sem coleta de dados
+**Desenvolvido e mantido por Klivfy Tecnologia e Consultoria em TI LTDA** · trilíngue (PT/EN/ES) · funciona sem internet · sem coleta de dados
 
 </div>
 
@@ -142,6 +142,8 @@ Os pacotes aparecem como **artefatos na aba Actions** a cada push nos diretório
 
 ## 📄 Licença
 
-**Software proprietário.** Copyright © 2026 **Klivfy Tecnologia** — Todos os direitos reservados.
+**Software proprietário.** Copyright © 2026 **Klivfy Tecnologia e Consultoria em TI LTDA** — Todos os direitos reservados.
+
+CNPJ 68.027.889/0001-34 · Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150
 
 O código-fonte, a arte, os personagens e a marca **Conta Comigo** pertencem à Klivfy Tecnologia. A cópia, modificação, distribuição ou uso comercial sem autorização prévia por escrito são proibidos. Uso pessoal e familiar das versões oficiais é permitido. Consulte o arquivo [LICENSE](LICENSE) para os termos completos.

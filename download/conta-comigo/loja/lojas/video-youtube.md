@@ -36,7 +36,8 @@ Capítulos
 Política de privacidade: https://klivfy.github.io/Conta-Comigo/politica-de-privacidade.html
 Suporte: https://github.com/klivfy/Conta-Comigo/issues
 
-Conta Comigo © 2026 Klivfy Tecnologia
+Conta Comigo © 2026 Klivfy Tecnologia e Consultoria em TI LTDA
+CNPJ 68.027.889/0001-34 · Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150
 
 #matemáticainfantil #jogoeducativo #educaçãoinfantil
 ```
