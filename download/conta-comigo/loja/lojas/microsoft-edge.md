@@ -74,7 +74,7 @@ OBSERVAÇÕES
 Não é preciso conta nem senha para testar. Clique no ícone da extensão: o jogo abre em tela cheia. Escolha "Contar" ou "Somar" e toque nas respostas. A extensão usa só a permissão "storage", não faz requisições de rede e não coleta dados. Ela substitui a nova aba por um desafio rápido; dá para desligar na própria página. O pacote é o mesmo MV3 enviado à Chrome Web Store (service worker em background.js).
 ```
 
-**Notas da versão:** Novidades da 2.8.1: acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
+**Notas da versão:** Novidades da 2.8.1: vozes gravadas, feminina e masculina; acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
 
 
 ## English
@@ -126,7 +126,7 @@ NOTES
 No account or password is needed to test. Click the extension icon: the game opens full screen. Pick "Count" or "Add" and tap the answers. The extension uses only the "storage" permission, makes no network requests and collects no data. It replaces the new tab page with a quick challenge that can be turned off on the page itself. The package is the same MV3 build sent to the Chrome Web Store (service worker in background.js).
 ```
 
-**Notas da versão:** What's new in 2.8.1: accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
+**Notas da versão:** What's new in 2.8.1: recorded female and male voices; accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
 
 
 ## Español
@@ -178,7 +178,7 @@ NOTAS
 No hace falta cuenta ni contraseña para probar. Haz clic en el icono de la extensión: el juego se abre a pantalla completa. Elige "Contar" o "Sumar" y toca las respuestas. La extensión usa solo el permiso "storage", no hace solicitudes de red y no recopila datos. Reemplaza la nueva pestaña por un desafío rápido que se puede apagar en la propia página. El paquete es el mismo MV3 enviado a la Chrome Web Store (service worker en background.js).
 ```
 
-**Notas da versão:** Novedades de la 2.8.1: accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
+**Notas da versão:** Novedades de la 2.8.1: voces grabadas, femenina y masculina; accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
 
 
 ## Checklist de envio

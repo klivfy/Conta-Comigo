@@ -100,10 +100,10 @@ NO ANDROID
 • O texto acompanha o tamanho de fonte do sistema.
 ```
 
-**O que há de novo (≤ 500):** _(426 caracteres)_
+**O que há de novo (≤ 500):** _(459 caracteres)_
 
 ```text
-Novidades da 2.8.1: acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
+Novidades da 2.8.1: vozes gravadas, feminina e masculina; acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
 ```
 
 ## English (`en-US`)
@@ -148,10 +148,10 @@ ON ANDROID
 • Text follows the system font size.
 ```
 
-**O que há de novo (≤ 500):** _(413 caracteres)_
+**O que há de novo (≤ 500):** _(424 caracteres)_
 
 ```text
-What's new in 2.8.1: accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
+What's new in 2.8.1: recorded female and male voices; accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
 ```
 
 ## Español (`es-419`)
@@ -196,10 +196,10 @@ EN ANDROID
 • El texto sigue el tamaño de fuente del sistema.
 ```
 
-**O que há de novo (≤ 500):** _(463 caracteres)_
+**O que há de novo (≤ 500):** _(474 caracteres)_
 
 ```text
-Novedades de la 2.8.1: accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
+Novedades de la 2.8.1: voces grabadas, femenina y masculina; accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
 ```
 
 ## Checklist de envio

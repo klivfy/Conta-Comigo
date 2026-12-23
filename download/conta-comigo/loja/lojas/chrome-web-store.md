@@ -95,7 +95,7 @@ A permissão "storage" é usada somente para salvar, no próprio navegador, o pr
 A extensão substitui a nova aba (chrome_url_overrides) por um desafio rápido de matemática que também funciona como atalho para o jogo completo. É uma função declarada na descrição e pode ser desligada na própria página.
 ```
 
-**Notas da versão:** Novidades da 2.8.1: acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
+**Notas da versão:** Novidades da 2.8.1: vozes gravadas, feminina e masculina; acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
 
 
 ## English
@@ -157,7 +157,7 @@ The "storage" permission is used only to save the game's progress, profiles and 
 The extension replaces the new tab page (chrome_url_overrides) with a quick math challenge that doubles as a shortcut to the full game. This is declared in the description and can be turned off on the page itself.
 ```
 
-**Notas da versão:** What's new in 2.8.1: accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
+**Notas da versão:** What's new in 2.8.1: recorded female and male voices; accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
 
 
 ## Español
@@ -219,7 +219,7 @@ El permiso "storage" se usa solo para guardar en el propio navegador el progreso
 La extensión reemplaza la nueva pestaña (chrome_url_overrides) por un desafío rápido de matemática que también sirve de atajo al juego completo. Está declarado en la descripción y se puede apagar en la propia página.
 ```
 
-**Notas da versão:** Novedades de la 2.8.1: accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
+**Notas da versão:** Novedades de la 2.8.1: voces grabadas, femenina y masculina; accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
 
 
 ## Checklist de envio
