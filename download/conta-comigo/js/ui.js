@@ -847,7 +847,8 @@ function onCorrect(btn, firstTry) {
   confetti(firstTry ? 30 : 18);
   const pr = cordialPraise(firstTry, speedRatio);
   showBubble(mascotStage().emoji, pr);
-  TTS.speak(pr);
+  // o nome não é gravado: com voz gravada o balão leva o nome e a fala usa um elogio sem ele
+  TTS.speak(vozEscolhida(LANG) ? pick(I18N[LANG].praise) : pr);
 
   // S07: adaptação por habilidade (fora de diagnóstico/duelo)
   if (R.kind === 'normal' || R.kind === 'boss') {
@@ -980,7 +981,7 @@ function renderEndScreen(res) {
   // v2.4 (A-144): parabéns personalizado falado — recorde tem fala própria
   if (R.kind === 'normal' || R.kind === 'review') {
     const spoken = R.newRecord ? tpick('pr_record', { name: pName(p), n: R.points }) : tpick('pr_end', { name: pName(p) });
-    setTimeout(() => TTS.speak(spoken), 1100); // após a fanfarra
+    setTimeout(() => TTS.speak(vozEscolhida(LANG) ? pick(I18N[LANG].praise) : spoken), 1100); // após a fanfarra
   }
 }
 

@@ -228,7 +228,7 @@ const esChangeWord = () => (ES_VUELTO.indexOf(esRegion()) >= 0 ? 'vuelto' : 'cam
 /* v2.7: tom e ritmo de fala mais próximos da voz humana (o antigo 1.15 soava fino e mecânico) */
 const VOICE_RATE = 0.92, VOICE_PITCH = 1.02;
 const OLD_VOICE_DEFAULTS = { rate: 0.95, pitch: 1.15 };
-const DEFAULT_SETTINGS = {
+const DEFAULT_SETTINGS = { vozGravada: 'aparelho',
   /* Fase 5: 'auto' segue o sistema (claro = Clássico, escuro = Espaço; ambos grátis) */
   lang: detectLang(), currency: 'auto', theme: 'auto', contrast: 'auto', dys: false, calmo: null,
   mute: false, volume: 0.9, vRate: VOICE_RATE, vPitch: VOICE_PITCH, vVoice: '',
@@ -388,6 +388,7 @@ function normalizeDB(d) {
     p.review = p.review.map(cleanReviewCard).filter(Boolean).slice(-24);
     ['vRate', 'vPitch'].forEach((k) => { if (p[k] != null && !Number.isFinite(p[k])) delete p[k]; });
     if (p.vVoice != null && typeof p.vVoice !== 'string') delete p.vVoice;
+    if (p.vozGravada != null && VOZES_GRAVADAS.concat('aparelho').indexOf(p.vozGravada) < 0) delete p.vozGravada;
     /* v2.5: persistência blindada de conquistas/coleções — nada some em migração */
     p.ach = cleanMap(p.ach, () => 1);
     p.stickers = (Array.isArray(p.stickers) ? p.stickers : [])
@@ -417,6 +418,7 @@ function normalizeDB(d) {
   if (['auto', 'on', 'off'].indexOf(s.contrast) < 0) s.contrast = 'auto';
   delete s.hc;
   s.volume = clamp(s.volume, 0, 1);
+  if (VOZES_GRAVADAS.indexOf(s.vozGravada) < 0) s.vozGravada = 'aparelho';
   s.lastBackupAt = Number(s.lastBackupAt) || 0;
   ['passHash', 'passSalt', 'passHint'].forEach((k) => { if (typeof s[k] !== 'string') s[k] = ''; });
   ['passSetAt', 'passTries', 'passLockUntil'].forEach((k) => { s[k] = Number(s[k]) || 0; });
@@ -936,6 +938,38 @@ Object.entries(HAPT_KIND).forEach(([k, kind]) => {
    de cada speak() (receita da comunidade; estudo de apps nativos, cap. 4) */
 const IOS_WEBKIT = typeof navigator !== 'undefined' &&
   (/iP(hone|ad|od)/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+/* ---------- vozes gravadas (feminina e masculina) ----------
+   js/voz-indice.js (gerado por scripts/build_voice.cjs) lista, por idioma e voz, o arquivo de cada
+   trecho gravado. Sem áudio no pacote, ou com um trecho faltando, fala a voz do aparelho. */
+const VOZES_GRAVADAS = ['feminina', 'masculina'];
+const temProprio = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+function vozIndice(lang, voz) {
+  const v = typeof window !== 'undefined' && window.CC_VOZ;
+  return (v && v[lang] && v[lang][voz]) || null;
+}
+/* a escolha do perfil vence a geral; '' = voz do aparelho */
+function vozEscolhida(lang) {
+  const perfil = (typeof P === 'function' && P()) || {};
+  const v = perfil.vozGravada || G().vozGravada;
+  return VOZES_GRAVADAS.indexOf(v) >= 0 && vozIndice(lang, v) ? v : '';
+}
+/* arquivos que formam a frase: ela inteira ou em dois pedaços ("Quanto é três" + "mais cinco?") */
+function vozPartes(indice, texto) {
+  if (temProprio(indice, texto)) return [indice[texto]];
+  const w = String(texto).split(' ');
+  for (let i = w.length - 1; i > 0; i--) {
+    const a = w.slice(0, i).join(' ');
+    const b = w.slice(i).join(' ');
+    if (temProprio(indice, a) && temProprio(indice, b)) return [indice[a], indice[b]];
+  }
+  return null;
+}
+/* a página da versão para escolas fica uma pasta abaixo */
+function vozBase() {
+  const l = typeof location !== 'undefined' && location.pathname;
+  return /\/web\//.test(l || '') ? '../audio/' : 'audio/';
+}
+
 const TTS = {
   ok: !!NATIVE_TTS || (typeof window !== 'undefined' && 'speechSynthesis' in window),
   native: !!NATIVE_TTS,
@@ -1046,21 +1080,57 @@ const TTS = {
     }));
     return out.length ? out : [{ text: String(text), kind: 's', pause: 0 }];
   },
+  /* fila de áudios gravados para o texto, ou null se algum trecho não foi gravado */
+  gravada(text, calm) {
+    const g = G();
+    const voz = vozEscolhida(g.lang);
+    if (!voz) return null;
+    const indice = vozIndice(g.lang, voz);
+    const fila = [];
+    for (const s of this.segments(this.stripEmoji(text))) {
+      const partes = vozPartes(indice, s.text);
+      if (!partes) return null;
+      partes.forEach((arq, i) => fila.push({
+        src: g.lang + '/' + voz + '/' + arq, text: i ? '' : s.text, pause: i === partes.length - 1 ? s.pause : 0, kind: s.kind, calm,
+      }));
+    }
+    return fila;
+  },
+  tocar(seg) {
+    const g = G();
+    const prof = (typeof P === 'function' && P()) || {};
+    const rate = typeof prof.vRate === 'number' ? prof.vRate : (g.vRate || VOICE_RATE);
+    const gen = this.gen;
+    const fim = () => { if (gen === this.gen) this.runner = setTimeout(() => this.next(), seg.pause); };
+    const falhou = () => { if (gen === this.gen) this.speakingNow = false; };
+    try {
+      const a = new Audio(vozBase() + seg.src);
+      this.audio = a;
+      a.playbackRate = clamp((rate / VOICE_RATE) * (seg.calm ? 0.85 : 1), 0.6, 1.5);
+      a.onended = fim;
+      a.onerror = falhou;
+      const p = a.play();
+      if (p && p.catch) p.catch(falhou);
+    } catch (e) { falhou(); }
+  },
   speak(text, opts) {
-    if (!this.ok || !G().voiceOn || G().mute || !text) return;
+    if (!G().voiceOn || G().mute || !text) return;
+    const calm = !!(opts && opts.calm); // A-194: repetir com calma (15% mais devagar)
+    const gravada = this.gravada(text, calm);
+    if (!gravada && !this.ok) return;
     const now = Date.now();
     if (!(opts && opts.force) && text === this.lastText && now - this.lastAt < 1800) return; // A-196
     this.lastText = text; this.lastAt = now;
     this.cancelQueue();
-    const calm = !!(opts && opts.calm); // A-194: repetir com calma (15% mais devagar)
-    this.queue = this.segments(this.stripEmoji(text)).map((s) => ({ text: s.text, pause: s.pause, kind: s.kind, calm }));
+    this.queue = gravada || this.segments(this.stripEmoji(text)).map((s) => ({ text: s.text, pause: s.pause, kind: s.kind, calm }));
     this.speakingNow = true;
     this.next();
   },
   next() {
-    if (!this.ok) return;
     const seg = this.queue.shift();
     if (!seg) { this.speakingNow = false; return; }
+    if (seg.src) { this.tocar(seg); return; }
+    if (!this.ok) return;
     try {
       const g = G();
       const want = speechLang(g.lang);
@@ -1112,10 +1182,12 @@ const TTS = {
     this.queue = [];
     this.gen++;
     if (this.runner) { clearTimeout(this.runner); this.runner = null; }
+    if (this.audio) { try { this.audio.pause(); } catch (e) { /* ignora */ } this.audio = null; }
+    if (!this.ok) return;
     if (this.native) { try { NATIVE_TTS.stop().catch(() => { /* ignora */ }); } catch (e) { /* ignora */ } return; }
     try { window.speechSynthesis.cancel(); } catch (e) { /* ignora */ }
   },
-  stop() { if (this.ok) { this.speakingNow = false; this.cancelQueue(); } },
+  stop() { this.speakingNow = false; this.cancelQueue(); },
 };
 
 /* ---------- portão parental: hash de senha (v2.3 · v2.6.2 PBKDF2) ----------
