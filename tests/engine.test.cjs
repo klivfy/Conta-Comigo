@@ -889,3 +889,8 @@ test('backup hostil: pet, lastPlay e itens comprados não carregam HTML, e os le
   assert.equal(bom.lastPlay, '2026-10-30');
   assert.deepEqual(bom.owned, { themes: ['classico', 'neve'], hats: ['🕶️'], pets: ['fox', 'unicorn'] });
 });
+
+test('números acima de 59 não são cortados na fala', () => {
+  assert.equal(E.ev("numWord('pt', 59)"), 'cinquenta e nove');
+  for (const lang of ['pt', 'en', 'es']) assert.equal(E.ev("numWord('" + lang + "', 144)"), '144', lang);
+});

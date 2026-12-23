@@ -673,7 +673,8 @@ const NUMW = {
 };
 function numWord(lang, n) {
   const d = NUMW[lang] || NUMW.pt;
-  n = Math.max(0, Math.min(59, n | 0));
+  n = Math.max(0, n | 0);
+  if (n > 59) return String(n); // sem tabela por extenso: a voz lê os algarismos no idioma
   if (n < 20) return d.ones[n];
   if (n === 20) return d.tens[2];
   const tI = Math.floor(n / 10), o = n % 10;

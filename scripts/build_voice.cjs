@@ -31,9 +31,9 @@ function trechos(E, lang) {
     contas('t_add', faixa(1, 49), faixa(1, 49));
     contas('t_sub', faixa(2, 30), faixa(1, 29));
     contas('t_mul', faixa(2, 13), faixa(2, 12));
-    contas('t_div', faixa(4, 59), faixa(2, 12));
+    contas('t_div', faixa(4, 144), faixa(2, 12));
     contas('t_miss', faixa(1, 49), faixa(3, 50));
-    faixa(1, 59).forEach((v) => { fala(preenche(d.t_double, { n: v })); fala(preenche(d.t_half, { n: v })); });
+    faixa(1, 100).forEach((v) => { fala(preenche(d.t_double, { n: v })); fala(preenche(d.t_half, { n: v })); });
     faixa(0, 59).forEach((v) => fala(n(v)));
     ['t_see', 't_cmp', 't_eq', 't_seq', 'hint', 'breathe_done', 's_sample_txt'].forEach((k) => fala(d[k]));
     d.praise.forEach(fala);
