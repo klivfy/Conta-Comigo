@@ -36,7 +36,7 @@ function createWindow() {
     minHeight: 400,
     // mesma cor do fundo do tema automático (Clássico ou Espaço): sem clarão no modo escuro
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#131a33' : '#eaf6ff',
-    icon: path.join(__dirname, 'build', 'icon.ico'),
+    icon: path.join(__dirname, 'build', process.platform === 'win32' ? 'icon.ico' : 'icon.png'),
     autoHideMenuBar: true,
     show: false,
     webPreferences: {

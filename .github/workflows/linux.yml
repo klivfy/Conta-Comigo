@@ -1,0 +1,66 @@
+name: Linux (Electron — AppImage, deb e snap)
+
+on:
+  pull_request:
+    paths:
+      - 'native/windows/**'
+      - '.github/workflows/linux.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'native/windows/**'
+      - 'scripts/build_pwa.py'
+      - 'scripts/cc_build.py'
+      - 'scripts/fonts/**'
+      - 'download/conta-comigo/**'
+      - '.github/workflows/linux.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Instalar Pillow (ícones)
+        run: pip install pillow
+
+      - name: Gerar PWA base e copiar para o Electron
+        run: |
+          python scripts/build_pwa.py
+          mkdir -p native/windows/app
+          cp -r download/conta-comigo-pwa/. native/windows/app/
+          rm -f native/windows/app/leia-me.md
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Dependências (npm ci)
+        working-directory: native/windows
+        run: npm ci
+
+      - name: Build AppImage, deb e snap (x64)
+        working-directory: native/windows
+        run: npm run dist:linux
+
+      - name: Extrair versão
+        id: ver
+        run: echo "tag=$(node -p "require('./native/windows/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: conta-comigo-linux-${{ steps.ver.outputs.tag }}
+          path: |
+            native/windows/dist/*.AppImage
+            native/windows/dist/*.deb
+            native/windows/dist/*.snap
+          if-no-files-found: error
+          retention-days: 30

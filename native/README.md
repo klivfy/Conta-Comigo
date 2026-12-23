@@ -33,7 +33,8 @@ plataformas (Chrome, Firefox, Web/PWA, Android, Windows, iOS) numa tacada só.
 | Workflow | Gatilho | Saída (aba *Actions* → artefatos) |
 |---|---|---|
 | `Android (Capacitor)` | push ou PR em `native/android/**`, no jogo ou manual | `conta-comigo-android-2.8.0` — APK (sideload) + AAB (Play Console); sem os secrets da chave, `…-sem-assinatura` |
-| `Windows (Electron)` | push em `native/windows/**` ou manual | `conta-comigo-windows-2.8.0` — instalador NSIS + portable (x64) |
+| `Windows (Electron)` | push em `native/windows/**` ou manual | `conta-comigo-windows-2.8.0` — instalador NSIS + portable + appx (x64 e ARM64) |
+| `Linux (Electron)` | push ou PR em `native/windows/**` ou manual | `conta-comigo-linux-2.8.0`: AppImage, `.deb` e `.snap` (x64) |
 | `iOS (Capacitor)` | push em `native/ios/**`, no jogo ou manual | `conta-comigo-ios-simulator-2.8.0` — app para o Simulador (assinatura e TestFlight: Fase C) |
 | `Site (GitHub Pages)` | push em `download/conta-comigo/**` ou manual | site PWA + política de privacidade |
 
@@ -96,3 +97,7 @@ comportamento offline das outras plataformas. O progresso fica no
    `native/ios/README.md`.
 4. Atualizações: novas versões do jogo → push em `main` → CI regenera tudo
    (no iOS cada versão passa pela revisão da Apple; não há atualização "pela web").
+
+## Linux e HarmonyOS
+
+O Linux sai do mesmo projeto Electron de `native/windows/` (`npm run dist:linux`). A casca do HarmonyOS NEXT fica em `native/harmonyos/` (projeto base, ainda não compilado).
