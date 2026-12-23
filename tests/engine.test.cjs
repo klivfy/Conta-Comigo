@@ -896,3 +896,11 @@ test('números acima de 59 não são cortados na fala', () => {
   assert.equal(E.ev("numWord('es', 72)"), 'setenta y dos');
   for (const lang of ['pt', 'en', 'es']) assert.equal(E.ev("numWord('" + lang + "', 144)"), '144', lang);
 });
+
+test('a casca do HarmonyOS libera os mesmos endereços oficiais do engine.js', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const raiz = path.join(__dirname, '..');
+  const urls = (file) => fs.readFileSync(path.join(raiz, file), 'utf8').split('LEGAL_URLS')[1].split('];')[0].match(/https:[^']+/g);
+  assert.deepStrictEqual(urls('native/harmonyos/entry/src/main/ets/pages/Index.ets'), urls('native/windows/main.js'));
+});

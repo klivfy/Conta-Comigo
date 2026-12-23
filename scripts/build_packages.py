@@ -25,6 +25,7 @@ OLD_ZIP = os.path.join(OUT, "conta-comigo-extension.zip")
 VERSION = version()
 ZIP_CHROME = os.path.join(OUT, f"conta-comigo-chrome-{VERSION}.zip")
 ZIP_FF     = os.path.join(OUT, f"conta-comigo-firefox-{VERSION}.zip")
+ZIP_OPERA  = os.path.join(OUT, f"conta-comigo-opera-{VERSION}.zip")
 
 # Pastas/arquivos que vão para os zips de extensão (manifest na raiz).
 INCLUDE = [
@@ -57,6 +58,16 @@ def zip_dir(src_dir, zip_path, include):
                         arc = os.path.relpath(fp, src_dir)
                         z.write(fp, arc)
     return zip_path
+
+def zip_opera():
+    """Opera não aceita extensão que troca a página inicial: sai do pacote o
+    chrome_url_overrides (e a página da nova aba). O resto é igual ao do Chrome."""
+    m = load_manifest(os.path.join(SRC, "manifest.json"))
+    del m["chrome_url_overrides"]
+    zip_dir(SRC, ZIP_OPERA, [i for i in INCLUDE if i not in ("manifest.json", "newtab.html")])
+    with zipfile.ZipFile(ZIP_OPERA, "a", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("manifest.json", json.dumps(m, ensure_ascii=False, indent=2) + "\n")
+    print(f"[OK] Opera:    {ZIP_OPERA} ({os.path.getsize(ZIP_OPERA)//1024} KB)")
 
 def main():
     # ---------- 1) Build CHROMIUM = pasta fonte (já com manifest corrigido)
@@ -94,13 +105,17 @@ def main():
     zip_dir(FF, ZIP_FF, INCLUDE)
     print(f"[OK] Firefox:  {ZIP_FF} ({os.path.getsize(ZIP_FF)//1024} KB)")
 
+    zip_opera()
+
     # ---------- 3) Remove zips de versões anteriores (mantém só a atual)
     import glob as _glob
     for old in _glob.glob(os.path.join(OUT, "conta-comigo-chrome-*.zip")) + \
                _glob.glob(os.path.join(OUT, "conta-comigo-firefox-*.zip")) + \
+               _glob.glob(os.path.join(OUT, "conta-comigo-opera-*.zip")) + \
                [OLD_ZIP]:
         if os.path.abspath(old) != os.path.abspath(ZIP_CHROME) and \
-           os.path.abspath(old) != os.path.abspath(ZIP_FF) and os.path.exists(old):
+           os.path.abspath(old) != os.path.abspath(ZIP_FF) and \
+           os.path.abspath(old) != os.path.abspath(ZIP_OPERA) and os.path.exists(old):
             os.remove(old)
             print(f"[OK] removido pacote antigo: {os.path.basename(old)}")
 
