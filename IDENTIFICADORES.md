@@ -18,7 +18,7 @@
    | en | Count With Me — Math for Kids | Count With Me |
    | es | Cuenta Conmigo — Matemática para Niños | Cuenta Conmigo |
 
-7. **O publicador é sempre Klivfy Tecnologia.** O copyright é `© <ano> Klivfy Tecnologia`.
+7. **O publicador é sempre Klivfy Tecnologia.** O copyright é `© <ano> Klivfy Tecnologia e Consultoria em TI LTDA` (CNPJ 68.027.889/0001-34, Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150).
 
 O `node scripts/sync_check.cjs`, que roda no CI, falha se algum arquivo da tabela abaixo fugir da regra.
 
