@@ -1,6 +1,6 @@
 # Microsoft Store (Windows 10/11) — Conta Comigo 2.8.1
 
-Painel: <https://partner.microsoft.com/dashboard/apps-and-games/overview> · Pacote: o `.msix`/`.appx` gerado por **Actions → Windows (Electron)** (`conta-comigo-windows-2.8.1-x64-loja.appx`), não o instalador NSIS.
+Painel: <https://partner.microsoft.com/dashboard/apps-and-games/overview> · Pacote: o `.msix`/`.appx` gerado por **Actions → Windows (Electron)** (`conta-comigo-windows-2.8.1-x64-loja.appx` e `…-arm64-loja.appx`), não o instalador NSIS.
 
 ## Antes de enviar o pacote
 
@@ -17,10 +17,10 @@ Painel: <https://partner.microsoft.com/dashboard/apps-and-games/overview> · Pac
 | Política de privacidade | https://klivfy.github.io/Conta-Comigo/politica-de-privacidade.html |
 | Site | https://klivfy.github.io/Conta-Comigo/ |
 | Informações de suporte | https://github.com/klivfy/Conta-Comigo/issues |
-| Arquitetura | x64 |
+| Arquitetura | x64 e ARM64 (envie os dois `.appx` na mesma submissão) |
 | Famílias de dispositivos | Windows 10 e 11 (área de trabalho) |
 | Idiomas do pacote | pt-BR, en-US, es-ES (já em `package.json` → `appx.languages`) |
-| Direitos autorais | © 2026 Klivfy Tecnologia |
+| Direitos autorais | © 2026 Klivfy Tecnologia e Consultoria em TI LTDA |
 | Requisitos de hardware | Nenhum mínimo especial; 4 GB de RAM recomendado |
 | Acessibilidade | Sim (alto contraste, teclado, zoom) |
 

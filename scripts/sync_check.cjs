@@ -65,6 +65,9 @@ const want = [
   ['native/android/android/app/build.gradle', /versionName "([^"]+)"/, V],
   ['native/android/android/app/build.gradle', /versionCode (\d+)/, CODE],
   ['native/ios/ios/App/App.xcodeproj/project.pbxproj', /MARKETING_VERSION = ([^;]+);/g, V],
+  ['native/harmonyos/AppScope/app.json5', /"versionName": "([^"]+)"/, V],
+  ['native/harmonyos/AppScope/app.json5', /"versionCode": (\d+)/, CODE],
+  ['native/harmonyos/oh-package.json5', /"version": "([^"]+)"/, V],
   ['download/conta-comigo/js/boot.js', /return '(\d+\.\d+\.\d+)';/, V],
   ['download/conta-comigo/js/ui.js', /ccVersion\(\) : '(\d+\.\d+\.\d+)'/, V],
   ['download/conta-comigo/js/options.js', /ccVersion\(\) : '(\d+\.\d+\.\d+)'/, V],
@@ -89,6 +92,7 @@ const ids = [
   ['native/android/android/app/src/main/res/values/strings.xml', /<string name="package_name">([^<]+)</g],
   ['native/android/android/app/src/main/java/com/klivfy/conta/comigo/matematica/MainActivity.java', /^package ([\w.]+);/gm],
   ['native/windows/package.json', /"appId": "([^"]+)"/g],
+  ['native/harmonyos/AppScope/app.json5', /"bundleName": "([^"]+)"/g],
   ['native/ios/capacitor.config.json', /"appId": "([^"]+)"/g],
   ['native/ios/ios/App/App.xcodeproj/project.pbxproj', /PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/g],
 ];

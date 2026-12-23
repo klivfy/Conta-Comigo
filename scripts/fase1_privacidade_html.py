@@ -83,7 +83,7 @@ page = """<!DOCTYPE html>
 <main>
   <div class="selo">✓ 100% offline · zero coleta de dados</div>
 """ + "\n".join(html) + """
-  <footer>Conta Comigo © 2026 Klivfy Tecnologia · <a href="./index.html">Voltar ao jogo</a></footer>
+  <footer>Conta Comigo © 2026 Klivfy Tecnologia e Consultoria em TI LTDA · CNPJ 68.027.889/0001-34 · <a href="./index.html">Voltar ao jogo</a></footer>
 </main>
 </body>
 </html>

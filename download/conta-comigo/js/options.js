@@ -220,6 +220,10 @@ function renderOptions() {
   $('#set-diff').value = String(g.diffMode);
   $('#set-unlock').checked = !!g.unlockAll;
   $('#set-newtab').checked = !!g.newtabOn;
+  // pacote do Opera: sem página inicial própria (o navegador não deixa), a opção não aparece
+  if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getManifest && !chrome.runtime.getManifest().chrome_url_overrides) {
+    $('#row-newtab').classList.add('hidden'); $('#note-newtab').classList.add('hidden');
+  }
   $('#set-timer').checked = !!g.timer; // v2.8.0: desligado por padrão
   $('#set-lang').value = g.lang || 'pt';
   $('#set-mute').checked = !!g.mute;

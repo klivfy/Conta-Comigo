@@ -47,7 +47,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Dependências (npm ci)
         working-directory: native/windows
@@ -58,7 +58,7 @@ jobs:
       # APPX_IDENTITY_NAME, APPX_PUBLISHER e APPX_PUBLISHER_DISPLAY_NAME; sem elas
       # o .appx sai com os valores de teste do package.json e serve só para validar
       # o empacotamento.
-      - name: Build instalador NSIS + portable + MSIX/APPX (x64)
+      - name: Build instalador NSIS + portable + MSIX/APPX (x64 e ARM64)
         working-directory: native/windows
         shell: pwsh
         run: |
@@ -66,7 +66,7 @@ jobs:
           if ($env:APPX_IDENTITY_NAME) { $o += "-c.appx.identityName=$env:APPX_IDENTITY_NAME" }
           if ($env:APPX_PUBLISHER) { $o += "-c.appx.publisher=$env:APPX_PUBLISHER" }
           if ($env:APPX_PUBLISHER_DISPLAY_NAME) { $o += "-c.appx.publisherDisplayName=$env:APPX_PUBLISHER_DISPLAY_NAME" }
-          npx electron-builder --win nsis portable appx --publish never @o
+          npx electron-builder --win nsis portable appx --x64 --arm64 --publish never @o
         env:
           APPX_IDENTITY_NAME: ${{ vars.APPX_IDENTITY_NAME }}
           APPX_PUBLISHER: ${{ vars.APPX_PUBLISHER }}

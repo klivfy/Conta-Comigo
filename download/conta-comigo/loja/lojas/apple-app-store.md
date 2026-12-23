@@ -25,7 +25,7 @@ Estes itens foram conferidos no código. Enquanto não forem resolvidos, não en
 | URL da política de privacidade | https://klivfy.github.io/Conta-Comigo/politica-de-privacidade.html |
 | URL de suporte | https://github.com/klivfy/Conta-Comigo/issues |
 | URL de marketing | https://klivfy.github.io/Conta-Comigo/ |
-| Direitos autorais | © 2026 Klivfy Tecnologia |
+| Direitos autorais | © 2026 Klivfy Tecnologia e Consultoria em TI LTDA |
 | Criptografia | `ITSAppUsesNonExemptEncryption = false` já no `Info.plist`: o app não cifra dados; só usa o sistema para verificar a senha dos responsáveis. Confirme na sua conta |
 | Disponibilidade no Mac (Apple silicon) | **Desmarcar** na primeira versão: teclado e janela ainda não foram testados |
 | Países | Todos (Cuba fica de fora por sanções) |
