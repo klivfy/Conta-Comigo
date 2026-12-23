@@ -3,7 +3,7 @@
 Jogo de matemática para crianças de 4 a 8 anos, 100% offline, em pt-BR, en e es. Escreva código, comentários, commits e documentos em **português do Brasil**. Produto e público: `PRODUCT.md`. Design system: `DESIGN.md`. Histórico de decisões: `PLANO-DE-ACAO.md`.
 
 ## Stack
-- JavaScript puro, sem bundler e sem dependências em tempo de execução. Os scripts são globais e carregam nesta ordem: `js/i18n.js` → `js/engine.js` → `js/ui.js` (ou `options.js` / `newtab.js`).
+- JavaScript puro, sem bundler e sem dependências em tempo de execução. Os scripts são globais e carregam nesta ordem: `js/i18n.js` → `js/engine.js` → `js/voz-indice.js` → `js/ui.js` (ou `options.js` / `newtab.js`).
 - `engine.js`: estado (`DB`, `P()`, `G()`), armazenamento, validação do backup (`parseDB`/`normalizeDB`), voz, senha (PBKDF2) e geradores de questões. Também guarda as **regras de recompensa** (estrelas, pontos, missões, conquistas, fim de rodada), em funções sem DOM.
 - `ui.js`: só tela, som e comemoração. Regra de jogo nova vai para o engine, com teste.
 - CSS único em `css/style.css`, em três camadas de tokens (primitivos → semânticos por tema → derivados em `body`).
@@ -13,6 +13,7 @@ Tudo sai de `download/conta-comigo/`. Os builds (`download/conta-comigo-pwa/` e 
 - `python scripts/build_packages.py`: zips da Chrome e do Firefox (`download/*.zip`). O manifest do Firefox é montado no script.
 - `python scripts/build_pwa.py`: a PWA, que também é a base do Windows (Electron, em `native/windows/`) e do iOS (Capacitor, via `scripts/build_ios_www.py`).
 - `python scripts/build_android_www.py`: o jogo para o app Android (Capacitor, em `native/android/`), com ícones e abertura; depois `npx cap sync android`. O jogo vai dentro do APK/AAB, sem depender do site. Keystore **nunca** entra no Git.
+- `node scripts/build_voice.cjs`: lista e grava as vozes feminina e masculina (`audio/` e `js/voz-indice.js`, ambos no Git). Mudou um texto falado? Rode com `--gerar` (precisa de `ELEVENLABS_API_KEY` e ffmpeg); sem isso, a frase cai na voz do aparelho.
 
 ## Variantes de página
 `game.html` (página cheia, `body.page-mode`), `popup.html` (popup 400×600 da extensão) e `web/index.html` (versão para escolas, com caminhos `../`) têm **a mesma marcação** dentro do `<body>`. `scripts/sync_check.cjs` confere isso. Também existem `options.html` (painel dos responsáveis, atrás da senha), `newtab.html` e `demo.html`.

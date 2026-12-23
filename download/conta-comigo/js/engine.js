@@ -228,7 +228,7 @@ const esChangeWord = () => (ES_VUELTO.indexOf(esRegion()) >= 0 ? 'vuelto' : 'cam
 /* v2.7: tom e ritmo de fala mais próximos da voz humana (o antigo 1.15 soava fino e mecânico) */
 const VOICE_RATE = 0.92, VOICE_PITCH = 1.02;
 const OLD_VOICE_DEFAULTS = { rate: 0.95, pitch: 1.15 };
-const DEFAULT_SETTINGS = {
+const DEFAULT_SETTINGS = { vozGravada: 'feminina',
   /* Fase 5: 'auto' segue o sistema (claro = Clássico, escuro = Espaço; ambos grátis) */
   lang: detectLang(), currency: 'auto', theme: 'auto', contrast: 'auto', dys: false, calmo: null,
   mute: false, volume: 0.9, vRate: VOICE_RATE, vPitch: VOICE_PITCH, vVoice: '',
@@ -388,6 +388,8 @@ function normalizeDB(d) {
     p.review = p.review.map(cleanReviewCard).filter(Boolean).slice(-24);
     ['vRate', 'vPitch'].forEach((k) => { if (p[k] != null && !Number.isFinite(p[k])) delete p[k]; });
     if (p.vVoice != null && typeof p.vVoice !== 'string') delete p.vVoice;
+    if (p.vozGravada == null && p.vVoice) p.vozGravada = 'aparelho';
+    if (p.vozGravada && OPCOES_VOZ.indexOf(p.vozGravada) < 0) delete p.vozGravada;
     /* v2.5: persistência blindada de conquistas/coleções — nada some em migração */
     p.ach = cleanMap(p.ach, () => 1);
     p.stickers = (Array.isArray(p.stickers) ? p.stickers : [])
@@ -408,6 +410,7 @@ function normalizeDB(d) {
   if (typeof d.activeId !== 'string') d.activeId = '';
   const s = d.settings = (d.settings && typeof d.settings === 'object') ? d.settings : Object.assign({}, DEFAULT_SETTINGS);
   const diffMode = s.diffMode, calmo = s.calmo, cStats = s.consentStats, cTrack = s.consentTrack;
+  const vozGravada = s.vozGravada;
   coerceLike(DEFAULT_SETTINGS, s);
   s.diffMode = (diffMode === 1 || diffMode === 2 || diffMode === 3) ? diffMode : 'auto';
   s.calmo = (calmo === true || calmo === false) ? calmo : null;
@@ -417,6 +420,8 @@ function normalizeDB(d) {
   if (['auto', 'on', 'off'].indexOf(s.contrast) < 0) s.contrast = 'auto';
   delete s.hc;
   s.volume = clamp(s.volume, 0, 1);
+  /* padrão: voz feminina gravada; quem já tinha escolhido uma voz do aparelho continua com ela */
+  if (OPCOES_VOZ.indexOf(vozGravada) < 0) s.vozGravada = s.vVoice ? 'aparelho' : DEFAULT_SETTINGS.vozGravada;
   s.lastBackupAt = Number(s.lastBackupAt) || 0;
   ['passHash', 'passSalt', 'passHint'].forEach((k) => { if (typeof s[k] !== 'string') s[k] = ''; });
   ['passSetAt', 'passTries', 'passLockUntil'].forEach((k) => { s[k] = Number(s[k]) || 0; });
@@ -936,6 +941,52 @@ Object.entries(HAPT_KIND).forEach(([k, kind]) => {
    de cada speak() (receita da comunidade; estudo de apps nativos, cap. 4) */
 const IOS_WEBKIT = typeof navigator !== 'undefined' &&
   (/iP(hone|ad|od)/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+/* ---------- vozes gravadas (feminina e masculina) ----------
+   js/voz-indice.js (gerado por scripts/build_voice.cjs) lista, por idioma e voz, o arquivo de cada
+   trecho gravado. Sem áudio no pacote, ou com um trecho faltando, fala a voz do aparelho. */
+const SILENCIO = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
+const VOZES_GRAVADAS = ['feminina', 'masculina'];
+const OPCOES_VOZ = ['aparelho'].concat(VOZES_GRAVADAS);
+const temProprio = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+function vozIndice(lang, voz) {
+  const v = typeof window !== 'undefined' && window.CC_VOZ;
+  return (v && v[lang] && v[lang][voz]) || null;
+}
+/* a escolha do perfil vence a geral; '' = voz do aparelho */
+function vozEscolhida(lang) {
+  const perfil = (typeof P === 'function' && P()) || {};
+  const v = perfil.vozGravada || G().vozGravada;
+  return VOZES_GRAVADAS.indexOf(v) >= 0 && vozIndice(lang, v) ? v : '';
+}
+/* arquivos que formam a frase: ela inteira ou no menor número de pedaços, até três
+   ("Quanto é três" + "mais cinco?"; "Ana tinha" + "três uvas" + "e ganhou mais duas.") */
+function vozPartes(indice, texto, max) {
+  if (temProprio(indice, texto)) return [indice[texto]];
+  const w = String(texto).split(' ');
+  for (let n = 2; n <= (max || 3); n++) {
+    for (let i = w.length - 1; i > 0; i--) {
+      const a = w.slice(0, i).join(' ');
+      const resto = temProprio(indice, a) && vozPartes(indice, w.slice(i).join(' '), n - 1);
+      if (resto) return [indice[a]].concat(resto);
+    }
+  }
+  return null;
+}
+/* o nome da criança não é gravado: "Quase, Bia!" é dito "Quase!" (no balão ele continua) */
+function semNome(texto, nome) { return nome ? String(texto).split(', ' + nome).join('') : String(texto); }
+/* a página da versão para escolas fica uma pasta abaixo */
+function vozBase() {
+  const l = typeof location !== 'undefined' && location.pathname;
+  return /\/web\//.test(l || '') ? '../audio/' : 'audio/';
+}
+/* endereços dos áudios que os perfis usam no idioma atual (a PWA os baixa para tocar sem internet) */
+function vozArquivos() {
+  const lang = G().lang;
+  const vozes = DB.profiles.map((p) => p.vozGravada || G().vozGravada);
+  return VOZES_GRAVADAS.filter((v) => vozes.indexOf(v) >= 0 && vozIndice(lang, v))
+    .flatMap((v) => Object.values(vozIndice(lang, v)).map((arq) => vozBase() + lang + '/' + v + '/' + arq));
+}
+
 const TTS = {
   ok: !!NATIVE_TTS || (typeof window !== 'undefined' && 'speechSynthesis' in window),
   native: !!NATIVE_TTS,
@@ -946,6 +997,7 @@ const TTS = {
   speakingNow: false,
   lastText: '', lastAt: 0,
   init() {
+    if (typeof Audio === 'function') document.addEventListener('click', () => this.liberarAudio(), { capture: true });
     if (!this.ok) return;
     if (this.native) {
       NATIVE_TTS.getSupportedVoices().then((r) => {
@@ -1046,21 +1098,94 @@ const TTS = {
     }));
     return out.length ? out : [{ text: String(text), kind: 's', pause: 0 }];
   },
-  speak(text, opts) {
-    if (!this.ok || !G().voiceOn || G().mute || !text) return;
-    const now = Date.now();
-    if (!(opts && opts.force) && text === this.lastText && now - this.lastAt < 1800) return; // A-196
-    this.lastText = text; this.lastAt = now;
-    this.cancelQueue();
-    const calm = !!(opts && opts.calm); // A-194: repetir com calma (15% mais devagar)
+  /* fila de áudios gravados para o texto, ou null para usar a voz do aparelho. Com opts.parcial
+     (elogio, consolo, saudação) o trecho sem gravação é pulado; numa pergunta, nunca. */
+  gravada(text, opts) {
+    const g = G();
+    const voz = vozEscolhida(g.lang);
+    if (!voz) return null;
+    const indice = vozIndice(g.lang, voz);
+    const limpo = semNome(this.stripEmoji(text), P() ? pName(P()) : '');
+    const fila = [];
+    for (const s of this.segments(limpo)) {
+      if (/^[\d\s+−×÷=?]+$/.test(s.text)) continue; // a conta escrita no fim da história: a pergunta já foi feita
+      const partes = vozPartes(indice, s.text);
+      if (!partes) { if (opts && opts.parcial) continue; return null; }
+      partes.forEach((arq, i) => fila.push({
+        src: vozBase() + g.lang + '/' + voz + '/' + arq, pause: i === partes.length - 1 ? s.pause : 0, calm: !!(opts && opts.calm),
+      }));
+    }
+    return fila.length ? fila : null;
+  },
+  /* dois tocadores revezam, para o pedaço seguinte já estar carregado quando o atual acaba */
+  tocadores: null, vez: 0,
+  tocador(i) {
+    if (!this.tocadores) this.tocadores = [new Audio(), new Audio()];
+    return this.tocadores[i % 2];
+  },
+  /* o iPhone só deixa tocar fora de um toque o tocador que já tocou dentro de um */
+  liberarAudio() {
+    if (!VOZES_GRAVADAS.some((v) => vozIndice(G().lang, v))) return;
+    [0, 1].forEach((i) => {
+      const a = this.tocador(i);
+      if (a.src) return;
+      a.src = SILENCIO;
+      try { const p = a.play(); if (p && p.catch) p.catch(() => { /* fica para o próximo toque */ }); } catch (e) { /* ignora */ }
+    });
+  },
+  tocar(seg) {
+    const g = G();
+    const prof = P() || {};
+    const rate = typeof prof.vRate === 'number' ? prof.vRate : (g.vRate || VOICE_RATE);
+    const gen = this.gen;
+    const a = this.tocador(this.vez);
+    const prox = this.tocador(this.vez + 1);
+    this.vez++;
+    /* áudio que não abre (ex.: PWA sem internet antes de baixar a voz): a frase sai pela voz do aparelho */
+    const falhou = () => {
+      if (gen !== this.gen) return;
+      const texto = this.textoAtual;
+      this.cancelQueue();
+      this.falarAparelho(texto, seg.calm);
+    };
+    if (a.ccSrc !== seg.src) { a.src = seg.src; a.ccSrc = seg.src; }
+    a.playbackRate = clamp((rate / VOICE_RATE) * (seg.calm ? 0.85 : 1), 0.6, 1.5);
+    a.onended = () => {
+      if (gen !== this.gen) return;
+      if (seg.pause) this.runner = setTimeout(() => this.next(), seg.pause); else this.next();
+    };
+    a.onerror = falhou;
+    const p = a.play();
+    if (p && p.catch) p.catch(falhou);
+    const depois = this.queue[0];
+    if (depois) { prox.onerror = null; prox.src = depois.src; prox.ccSrc = depois.src; }
+  },
+  falarAparelho(text, calm) {
+    if (!this.ok) { this.speakingNow = false; return; }
     this.queue = this.segments(this.stripEmoji(text)).map((s) => ({ text: s.text, pause: s.pause, kind: s.kind, calm }));
     this.speakingNow = true;
     this.next();
   },
+  speak(text, opts) {
+    if (!G().voiceOn || G().mute || !text) return;
+    const calm = !!(opts && opts.calm); // A-194: repetir com calma (15% mais devagar)
+    const gravada = this.gravada(text, opts);
+    if (!gravada && !this.ok) return;
+    const now = Date.now();
+    if (!(opts && opts.force) && text === this.lastText && now - this.lastAt < 1800) return; // A-196
+    this.lastText = text; this.lastAt = now;
+    this.cancelQueue();
+    if (!gravada) { this.falarAparelho(text, calm); return; }
+    this.textoAtual = text;
+    this.queue = gravada;
+    this.speakingNow = true;
+    this.next();
+  },
   next() {
-    if (!this.ok) return;
     const seg = this.queue.shift();
     if (!seg) { this.speakingNow = false; return; }
+    if (seg.src) { this.tocar(seg); return; }
+    if (!this.ok) return;
     try {
       const g = G();
       const want = speechLang(g.lang);
@@ -1112,10 +1237,14 @@ const TTS = {
     this.queue = [];
     this.gen++;
     if (this.runner) { clearTimeout(this.runner); this.runner = null; }
+    if (this.tocadores) {
+      this.tocadores.forEach((a) => { try { a.pause(); a.currentTime = 0; } catch (e) { /* ainda sem áudio */ } });
+    }
+    if (!this.ok) return;
     if (this.native) { try { NATIVE_TTS.stop().catch(() => { /* ignora */ }); } catch (e) { /* ignora */ } return; }
     try { window.speechSynthesis.cancel(); } catch (e) { /* ignora */ }
   },
-  stop() { if (this.ok) { this.speakingNow = false; this.cancelQueue(); } },
+  stop() { this.speakingNow = false; this.cancelQueue(); },
 };
 
 /* ---------- portão parental: hash de senha (v2.3 · v2.6.2 PBKDF2) ----------
