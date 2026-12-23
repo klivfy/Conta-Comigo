@@ -218,8 +218,8 @@
             </select>
           </div>
           <div class="opt-row"><label for="set-unlock" data-i18n="s_unlock">Destravar todos os modos</label><input type="checkbox" id="set-unlock"></div>
-          <div class="opt-row"><label for="set-newtab" data-i18n="s_newtab">Continha na nova aba</label><input type="checkbox" id="set-newtab"></div>
-          <p class="opt-note" data-i18n="s_newtab_note"></p>
+          <div class="opt-row" id="row-newtab"><label for="set-newtab" data-i18n="s_newtab">Continha na nova aba</label><input type="checkbox" id="set-newtab"></div>
+          <p class="opt-note" id="note-newtab" data-i18n="s_newtab_note"></p>
           <div class="opt-row"><label for="set-noshop" data-i18n="s_noshop">Esconder a loja</label><input type="checkbox" id="set-noshop"></div>
         </div>
 
@@ -236,6 +236,8 @@
           <div class="opt-row"><label for="set-vol" data-i18n="s_vol">Volume</label><input type="range" id="set-vol" min="0" max="100" step="5"></div>
           <div class="opt-row"><label for="set-rate" data-i18n="s_rate">Velocidade da voz</label><input type="range" id="set-rate" min="60" max="140" step="5"></div>
           <div class="opt-row"><label for="set-pitch" data-i18n="s_pitch">Tom da voz</label><input type="range" id="set-pitch" min="50" max="200" step="5"></div>
+          <div class="opt-row hidden" id="row-voz-gravada"><label for="set-voz-gravada" data-i18n="s_voz_gravada">Voz do jogo</label><select id="set-voz-gravada"></select></div>
+          <p class="opt-note hidden" id="note-voz-gravada" data-i18n="vg_nota"></p>
           <div class="opt-row"><label for="set-voice" data-i18n="s_voice">Voz da narração</label><select id="set-voice"></select></div>
           <div class="opt-row"><label for="btn-voice-sample" data-i18n="s_sample">Ouvir amostra</label><button class="mini-btn ghost" id="btn-voice-sample">🔊</button></div>
           <p class="opt-note" data-i18n="s_natural_note"></p>
@@ -380,6 +382,7 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/engine.js"></script>
+  <script src="js/voz-indice.js"></script>
   <script src="js/options.js"></script>
 </body>
 </html>

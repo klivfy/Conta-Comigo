@@ -40,6 +40,8 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copytree(os.path.join(SRC, "js"), os.path.join(OUT, "js"),
                 ignore=shutil.ignore_patterns("newtab.js", "boot.js"))
 shutil.copytree(os.path.join(SRC, "css"), os.path.join(OUT, "css"))
+if os.path.isdir(os.path.join(SRC, "audio")):
+    shutil.copytree(os.path.join(SRC, "audio"), os.path.join(OUT, "audio"))
 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pwa", "pwa.js"), os.path.join(OUT, "js", "pwa.js"))
 # boot.js do PWA: boot da extensão (html-page + ccVersion) + rota do jogo + service worker
 boot_src = open(os.path.join(SRC, "js", "boot.js"), encoding="utf-8").read()
@@ -95,7 +97,7 @@ with open(os.path.join(OUT, "manifest.webmanifest"), "w", encoding="utf-8") as f
 # ---------- 4) sw.js (cache-first do app shell) ----------
 ASSETS = ["./index.html", "./options.html", "./manifest.webmanifest", "./css/style.css",
           "./css/fonts/nunito-latin.woff2",
-          "./js/boot.js", "./js/engine.js", "./js/ui.js", "./js/i18n.js", "./js/options.js", "./js/pwa.js",
+          "./js/boot.js", "./js/engine.js", "./js/voz-indice.js", "./js/ui.js", "./js/i18n.js", "./js/options.js", "./js/pwa.js",
           "./icons/icon-192.png", "./icons/icon-512.png",
           "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon-180.png"]
 # chave do cache = versão + hash do conteúdo: qualquer mudança nos arquivos gera
@@ -104,10 +106,16 @@ digest = hashlib.sha256()
 for a in ASSETS:
     with open(os.path.join(OUT, a[2:]), "rb") as fh:
         digest.update(a.encode() + b"\0" + fh.read())
+# a voz gravada fica num cache à parte: só é baixada de novo quando algum áudio muda
+voz = hashlib.sha256()
+for a in sorted(glob.glob(os.path.join(OUT, "audio", "**", "*.mp3"), recursive=True)):
+    with open(a, "rb") as fh:
+        voz.update(os.path.relpath(a, OUT).encode() + b"\0" + fh.read())
 CACHE_KEY = VERSION + "-" + digest.hexdigest()[:10]
 sw = """'use strict';
 /* Conta Comigo PWA — service worker (offline-first do app shell) */
 const CACHE = 'conta-comigo-__VER__';
+const VOZ = 'conta-comigo-voz-__VOZ__';
 const ASSETS = __ASSETS__;
 
 self.addEventListener('install', (e) => {
@@ -116,12 +124,49 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== VOZ).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
+/* voz gravada: a página (pwa.js) manda a lista da voz escolhida e ela é baixada aos poucos */
+self.addEventListener('message', (e) => {
+  if (!e.data || e.data.tipo !== 'baixar-voz' || !Array.isArray(e.data.arquivos)) return;
+  const fila = e.data.arquivos.map((u) => new URL(u, self.registration.scope).href)
+    .filter((u) => u.startsWith(self.registration.scope + 'audio/'));
+  const baixa = async (c) => {
+    for (let u = fila.shift(); u; u = fila.shift()) {
+      if (await c.match(u)) continue;
+      const r = await fetch(u);
+      if (r.ok) await c.put(u, r);
+    }
+  };
+  e.waitUntil(caches.open(VOZ).then((c) => Promise.all([1, 2, 3, 4].map(() => baixa(c)))).catch(() => { /* sem rede: tenta na próxima abertura */ }));
+});
+/* o Safari pede áudio por faixa (Range) e só toca se a resposta for 206 */
+async function audio(req) {
+  const c = await caches.open(VOZ);
+  let r = await c.match(req.url);
+  if (!r) {
+    r = await fetch(req.url);
+    if (!r.ok) return r;
+    await c.put(req.url, r.clone()).catch(() => {});
+  }
+  const m = /^bytes=(\\d+)-(\\d*)$/.exec(req.headers.get('range') || '');
+  if (!m) return r;
+  const b = await r.arrayBuffer();
+  const de = Number(m[1]), ate = Math.min(m[2] ? Number(m[2]) : Infinity, b.byteLength - 1);
+  if (de > ate) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + b.byteLength } });
+  return new Response(b.slice(de, ate + 1), { status: 206, headers: {
+    'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes', 'Content-Length': String(ate - de + 1),
+    'Content-Range': 'bytes ' + de + '-' + ate + '/' + b.byteLength,
+  } });
+}
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  if (e.request.url.startsWith(self.registration.scope + 'audio/')) {
+    e.respondWith(audio(e.request).catch(() => Response.error()));
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then((hit) => hit ||
       fetch(e.request).then((res) => {
@@ -135,7 +180,7 @@ self.addEventListener('fetch', (e) => {
     )
   );
 });
-""".replace('__VER__', CACHE_KEY).replace('__ASSETS__', json.dumps(ASSETS))
+""".replace('__VER__', CACHE_KEY).replace('__VOZ__', voz.hexdigest()[:10]).replace('__ASSETS__', json.dumps(ASSETS))
 open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8").write(sw)
 
 # ---------- 5) leia-me.md ----------
