@@ -244,6 +244,7 @@ function renderOptions() {
   fillVoices();
   // voz gravada: a linha só aparece quando o pacote traz áudio deste idioma
   $('#row-voz-gravada').classList.toggle('hidden', !temVozGravada(g.lang));
+  $('#note-voz-gravada').classList.toggle('hidden', !temVozGravada(g.lang));
   $('#set-voz-gravada').innerHTML = vozGravadaHtml(g.vozGravada);
   const thSel = $('#set-theme');
   // tema comprado na loja (Oceano, Doces, Neve) aparece no seletor para não ficar em branco
@@ -425,7 +426,7 @@ function renderProfList() {
   $$('#prof-list [data-ppgravada]').forEach((sel) => sel.addEventListener('change', () => {
     const pf = DB.profiles.find((x) => x.id === sel.dataset.ppgravada);
     if (!pf) return;
-    if (sel.value) pf.vozGravada = sel.value; else delete pf.vozGravada;
+    pf.vozGravada = sel.value; // '' = padrão geral
     saveState(true); toastOpt('🎙️ ' + t('pp_saved'));
   }));
   $$('#prof-list [data-ppreset]').forEach((b) => b.addEventListener('click', () => {

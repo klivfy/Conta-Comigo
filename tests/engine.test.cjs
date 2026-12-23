@@ -891,6 +891,8 @@ test('backup hostil: pet, lastPlay e itens comprados não carregam HTML, e os le
 });
 
 test('números acima de 59 não são cortados na fala', () => {
-  assert.equal(E.ev("numWord('pt', 59)"), 'cinquenta e nove');
+  assert.equal(E.ev("numWord('pt', 88)"), 'oitenta e oito');
+  assert.equal(E.ev("numWord('en', 99)"), 'ninety-nine');
+  assert.equal(E.ev("numWord('es', 72)"), 'setenta y dos');
   for (const lang of ['pt', 'en', 'es']) assert.equal(E.ev("numWord('" + lang + "', 144)"), '144', lang);
 });

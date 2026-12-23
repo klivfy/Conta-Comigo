@@ -847,8 +847,7 @@ function onCorrect(btn, firstTry) {
   confetti(firstTry ? 30 : 18);
   const pr = cordialPraise(firstTry, speedRatio);
   showBubble(mascotStage().emoji, pr);
-  // o nome não é gravado: com voz gravada o balão leva o nome e a fala usa um elogio sem ele
-  TTS.speak(vozEscolhida(LANG) ? pick(I18N[LANG].praise) : pr);
+  TTS.speak(pr, { parcial: true });
 
   // S07: adaptação por habilidade (fora de diagnóstico/duelo)
   if (R.kind === 'normal' || R.kind === 'boss') {
@@ -890,7 +889,7 @@ function onWrong(btn) {
       const fem = !!(f && ITEMS[f.it] && itemFem(ITEMS[f.it]));
       const art = fem ? (LANG === 'es' ? 'las' : 'as') : (LANG === 'es' ? 'los' : 'os');
       const r = itPl ? tpick('cm_err_item', { name: pName(P()), item: itPl, art }) : tpick('cm_err_plain', { name: pName(P()) });
-      showBubble('🙈', r); TTS.speak(r);
+      showBubble('🙈', r); TTS.speak(r, { parcial: true });
     }
   }
   if (needBreak && !overlayOpen()) { P().fatigue = 0; setTimeout(breathingOverlay, 900); }
@@ -981,7 +980,7 @@ function renderEndScreen(res) {
   // v2.4 (A-144): parabéns personalizado falado — recorde tem fala própria
   if (R.kind === 'normal' || R.kind === 'review') {
     const spoken = R.newRecord ? tpick('pr_record', { name: pName(p), n: R.points }) : tpick('pr_end', { name: pName(p) });
-    setTimeout(() => TTS.speak(vozEscolhida(LANG) ? pick(I18N[LANG].praise) : spoken), 1100); // após a fanfarra
+    setTimeout(() => TTS.speak(spoken, { parcial: true }), 1100); // após a fanfarra
   }
 }
 
@@ -1488,7 +1487,7 @@ async function boot() {
     if (!home || !home.classList.contains('active') || overlayOpen() || !$('#bubble').classList.contains('hidden')) return;
     const line = tpick('greet', { name: pName(P()) });
     showBubble(mascotStage().emoji, line);
-    TTS.speak(line);
+    TTS.speak(line, { parcial: true });
   };
   document.addEventListener('pointerdown', () => setTimeout(greet, 350), { once: true });
   if (HAS_EXT && typeof chrome !== 'undefined' && chrome.tabs) {

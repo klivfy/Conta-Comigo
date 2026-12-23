@@ -8,8 +8,7 @@ const { trechos } = require('../scripts/build_voice.cjs');
 /* motor com um índice falso: cada trecho gravável vira um "arquivo" com o próprio texto */
 function comVoz(lang, tocados) {
   class Audio {
-    constructor(src) { this.src = src; tocados.push(src); }
-    play() { setTimeout(() => this.onended(), 0); }
+    play() { tocados.push(this.src); if (this.src) setTimeout(() => this.onended && this.onended(), 0); }
     pause() {}
   }
   const E = loadEngine({ globals: { Audio } });
@@ -25,7 +24,7 @@ test('toda conta gerada tem os pedaços gravados, nos três idiomas', () => {
     const faltam = E.ev(`(() => {
       LANG = '${lang}'; G().lang = '${lang}'; G().unlockAll = true; G().vozGravada = 'feminina';
       const faltam = new Set();
-      for (const m of ['contar', 'somar', 'subtrair', 'faltar', 'comparar', 'sequencia', 'dobrar', 'multiplicar'])
+      for (const m of ['contar', 'somar', 'subtrair', 'faltar', 'comparar', 'sequencia', 'dobrar', 'multiplicar', 'dividir'])
         for (let lv = 1; lv <= 5; lv++) for (let i = 0; i < 300; i++) {
           const tts = GENS[m](lv).tts;
           if (!TTS.gravada(tts)) faltam.add(tts);
@@ -60,5 +59,43 @@ test('backup: valor inválido de voz gravada é descartado', () => {
   const E = loadEngine();
   const r = JSON.parse(E.ev(`JSON.stringify(normalizeDB({ profiles: [Object.assign(newProfile('a'), { vozGravada: '<x>' })], settings: { vozGravada: 7 } }))`));
   assert.equal(r.profiles[0].vozGravada, undefined);
-  assert.equal(r.settings.vozGravada, 'aparelho');
+  assert.equal(r.settings.vozGravada, 'feminina');
+  const antigo = JSON.parse(E.ev(`JSON.stringify(normalizeDB({ profiles: [Object.assign(newProfile('a'), { vVoice: 'x' })], settings: { vVoice: 'y' } }))`));
+  assert.equal(antigo.settings.vozGravada, 'aparelho', 'quem já escolheu uma voz do aparelho continua com ela');
+  assert.equal(antigo.profiles[0].vozGravada, 'aparelho');
+});
+
+test('elogio e consolo saem sem o nome; pergunta sem gravação vai inteira para o aparelho', () => {
+  for (const lang of ['pt', 'en', 'es']) {
+    const E = comVoz(lang, []);
+    const r = JSON.parse(E.ev(`(() => {
+      LANG = '${lang}'; G().lang = '${lang}'; G().vozGravada = 'feminina'; P().name = 'Bia';
+      const mudos = [];
+      for (const k of ['praise', 'greet', 'pr_fast', 'pr_persist', 'pr_end', 'pr_record', 'cm_err_plain'])
+        for (const s of I18N.${lang}[k]) if (!TTS.gravada(s.replace('{name}', 'Bia').replace('{n}', 120), { parcial: true })) mudos.push(s);
+      for (const s of I18N.${lang}.pr_boss) if (!TTS.gravada(s.replace('{name}', 'Bia') + ' ' + t('t_see'))) mudos.push(s);
+      return JSON.stringify({ mudos, historia: TTS.gravada(GENS.historia(1).tts) });
+    })()`));
+    assert.deepEqual(r, { mudos: [], historia: null }, lang);
+  }
+});
+
+test('áudio que não abre: a frase inteira sai pela voz do aparelho', async () => {
+  const falas = [];
+  class Audio { play() { return Promise.reject(new Error('sem rede')); } pause() {} }
+  const E = loadEngine({ globals: { Audio, SpeechSynthesisUtterance: function (x) { this.text = x; } }, window: { speechSynthesis: { speak: (u) => falas.push(u.text), cancel() {}, getVoices: () => [] } } });
+  E.ev(`DB = parseDB(JSON.stringify({ v: 2, activeId: 'p1', profiles: [{ id: 'p1' }], settings: {} })); G().lang = 'pt'`);
+  E.ctx.window.CC_VOZ = { pt: { feminina: { 'Quantos você vê?': 'a.mp3' } } };
+  E.ev("TTS.speak('Quantos você vê?')");
+  await new Promise((ok) => setTimeout(ok, 20));
+  assert.deepEqual(falas, ['Quantos você vê?']);
+});
+
+test('PWA baixa só as vozes que os perfis usam, no idioma atual', () => {
+  const E = loadEngine();
+  E.ev(`DB = parseDB(JSON.stringify({ v: 2, activeId: 'p1', profiles: [{ id: 'p1' }, { id: 'p2', vozGravada: 'aparelho' }], settings: { lang: 'pt' } }))`);
+  E.ctx.window.CC_VOZ = { pt: { feminina: { a: '1.mp3' }, masculina: { a: '2.mp3' } }, en: { feminina: { a: '3.mp3' } } };
+  assert.equal(E.ev('vozArquivos().join()'), 'audio/pt/feminina/1.mp3');
+  E.ev("DB.profiles[1].vozGravada = 'masculina'");
+  assert.equal(E.ev('vozArquivos().join()'), 'audio/pt/feminina/1.mp3,audio/pt/masculina/2.mp3');
 });
