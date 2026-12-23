@@ -50,6 +50,33 @@ function tomadas(E, lang, voz) {
     d.pr_combo.forEach((s) => [3, 5, 7, 9].forEach((c) => fala(s.replace('{n}', c))));
     d.cm_err_item.forEach((s) => ITEMS.forEach((it) => fala(s.replace('{item}', itemWord(it, 2))
       .replace('{art}', itemFem(it) ? (LANG === 'es' ? 'las' : 'as') : (LANG === 'es' ? 'los' : 'os')))));
+    /* histórias: quem + quantos + o que aconteceu, combinados na hora */
+    const MOEDAS = { pt: ['BRL'], en: ['USD'], es: ['EUR', 'MXN'] };
+    const parte = (chave, o) => TTS.segments(d[chave]).map((x) => x.text.replace(/[{](\\w+)[}]/g, (m, k) => (k in o ? o[k] : m)));
+    const nomes = NAMES.${lang};
+    const objetos = [];
+    /* "três uvas, quatro uvas...": em lista, para gastar menos caracteres que uma história por objeto */
+    ITEMS.forEach((it) => { for (let v = 1; v <= 49; v += 5) {
+      const l = faixa(v, Math.min(49, v + 4)).map((x) => n(x) + ' ' + itemWord(it, x));
+      objetos.push(...l); out.push(l);
+    } });
+    const junta = (modelo, i, o) => {
+      const [antes, depois] = modelo.split(/ ?[{][akg][}] [{]item[}]/);
+      return [antes.replace('{name}', nomes[i % nomes.length]), objetos[i % objetos.length], ...(depois === '.' ? [] : [depois.trim().replace('{b}', o.b).replace('{g}', o.b)])];
+    };
+    const s1 = TTS.segments(d.st_1), s2 = TTS.segments(d.st_2), s3 = TTS.segments(d.st_3), s4 = TTS.segments(d.st_4);
+    faixa(0, 97).forEach((i) => out.push(junta((i % 2 ? s1 : s2)[0].text, i, { b: n(1 + (i >> 1)) })));
+    faixa(0, 7).forEach((i) => out.push(junta(s4[0].text, i, { b: n(2 + i % 5) })));
+    faixa(2, 5).forEach((k) => { ITEMS.forEach((it) => out.push([s3[0].text.replace('{k}', n(k)).replace('{item}', itemWord(it, k))])); out.push([s3[1].text.replace('{g}', n(k))]); });
+    [s1, s2, s3, s4].forEach((s) => out.push([s[s.length - 1].text]));
+    /* dinheiro, na moeda mais comum de cada idioma */
+    MOEDAS.${lang}.forEach((c) => {
+      const m = CURRENCIES[c].w.${lang};
+      fala(d.t_m_coins.replace('{m}', m)); fala(d.t_2x2.split('{m}').join(m));
+      faixa(2, 40).forEach((p) => out.push([parte('t_change', { p: n(p), m })[0]]));
+    });
+    faixa(3, 60).forEach((v) => out.push([parte('t_change', { v: n(v) })[1]]));
+    (LANG === 'es' ? ['cambio', 'vuelto', 'vuelta'] : ['']).forEach((c) => out.push([parte('t_change', { c })[2]]));
     return JSON.stringify(out);
   })()`));
   return lista.map((p) => (voz === 'masculina' ? p.filter((t) => !/orgulhosa|orgullosa/i.test(t)) : p)).filter((p) => p.length);
@@ -161,4 +188,4 @@ async function main(args) {
 }
 
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
-module.exports = { trechos };
+module.exports = { trechos, gerar, arquivo };

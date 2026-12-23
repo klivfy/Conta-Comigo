@@ -21,10 +21,11 @@ function comVoz(lang, tocados) {
 test('toda conta gerada tem os pedaços gravados, nos três idiomas', () => {
   for (const lang of ['pt', 'en', 'es']) {
     const E = comVoz(lang, []);
+    E.ev(`G().currency = '${{ pt: 'BRL', en: 'USD', es: 'MXN' }[lang]}'`);
     const faltam = E.ev(`(() => {
       LANG = '${lang}'; G().lang = '${lang}'; G().unlockAll = true; G().vozGravada = 'feminina';
       const faltam = new Set();
-      for (const m of ['contar', 'somar', 'subtrair', 'faltar', 'comparar', 'sequencia', 'dobrar', 'multiplicar', 'dividir'])
+      for (const m of ['contar', 'somar', 'subtrair', 'faltar', 'comparar', 'sequencia', 'dobrar', 'multiplicar', 'dividir', 'historia', 'dinheiro'])
         for (let lv = 1; lv <= 5; lv++) for (let i = 0; i < 300; i++) {
           const tts = GENS[m](lv).tts;
           if (!TTS.gravada(tts)) faltam.add(tts);
@@ -74,9 +75,9 @@ test('elogio e consolo saem sem o nome; pergunta sem gravação vai inteira para
       for (const k of ['praise', 'greet', 'pr_fast', 'pr_persist', 'pr_end', 'pr_record', 'cm_err_plain'])
         for (const s of I18N.${lang}[k]) if (!TTS.gravada(s.replace('{name}', 'Bia').replace('{n}', 120), { parcial: true })) mudos.push(s);
       for (const s of I18N.${lang}.pr_boss) if (!TTS.gravada(s.replace('{name}', 'Bia') + ' ' + t('t_see'))) mudos.push(s);
-      return JSON.stringify({ mudos, historia: TTS.gravada(GENS.historia(1).tts) });
+      return JSON.stringify({ mudos, semAudio: TTS.gravada('Sem gravação? ' + t('t_see')) });
     })()`));
-    assert.deepEqual(r, { mudos: [], historia: null }, lang);
+    assert.deepEqual(r, { mudos: [], semAudio: null }, lang);
   }
 });
 

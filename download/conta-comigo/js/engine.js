@@ -958,14 +958,17 @@ function vozEscolhida(lang) {
   const v = perfil.vozGravada || G().vozGravada;
   return VOZES_GRAVADAS.indexOf(v) >= 0 && vozIndice(lang, v) ? v : '';
 }
-/* arquivos que formam a frase: ela inteira ou em dois pedaços ("Quanto é três" + "mais cinco?") */
-function vozPartes(indice, texto) {
+/* arquivos que formam a frase: ela inteira ou no menor número de pedaços, até três
+   ("Quanto é três" + "mais cinco?"; "Ana tinha" + "três uvas" + "e ganhou mais duas.") */
+function vozPartes(indice, texto, max) {
   if (temProprio(indice, texto)) return [indice[texto]];
   const w = String(texto).split(' ');
-  for (let i = w.length - 1; i > 0; i--) {
-    const a = w.slice(0, i).join(' ');
-    const b = w.slice(i).join(' ');
-    if (temProprio(indice, a) && temProprio(indice, b)) return [indice[a], indice[b]];
+  for (let n = 2; n <= (max || 3); n++) {
+    for (let i = w.length - 1; i > 0; i--) {
+      const a = w.slice(0, i).join(' ');
+      const resto = temProprio(indice, a) && vozPartes(indice, w.slice(i).join(' '), n - 1);
+      if (resto) return [indice[a]].concat(resto);
+    }
   }
   return null;
 }
@@ -1105,6 +1108,7 @@ const TTS = {
     const limpo = semNome(this.stripEmoji(text), P() ? pName(P()) : '');
     const fila = [];
     for (const s of this.segments(limpo)) {
+      if (/^[\d\s+−×÷=?]+$/.test(s.text)) continue; // a conta escrita no fim da história: a pergunta já foi feita
       const partes = vozPartes(indice, s.text);
       if (!partes) { if (opts && opts.parcial) continue; return null; }
       partes.forEach((arq, i) => fila.push({
