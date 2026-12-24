@@ -2,7 +2,7 @@
 
 [Português](#pt) · [English](#en) · [Español](#es)
 
-Última atualização: 22 de dezembro de 2026 · Versão do aplicativo: 2.8.0
+Última atualização: 22 de dezembro de 2026 · Versão do aplicativo: 2.8.1
 
 ## Princípio geral
 
@@ -58,7 +58,7 @@ Desenvolvimento, manutenção e publicação: **Klivfy Tecnologia e Consultoria 
 
 # Privacy Policy — Count With Me
 
-Last updated: December 22, 2026 · App version: 2.8.0
+Last updated: December 22, 2026 · App version: 2.8.1
 
 ## Summary
 
@@ -104,7 +104,7 @@ Developed, maintained and published by **Klivfy Tecnologia e Consultoria em TI L
 
 # Política de Privacidad — Cuenta Conmigo
 
-Última actualización: 22 de diciembre de 2026 · Versión de la aplicación: 2.8.0
+Última actualización: 22 de diciembre de 2026 · Versión de la aplicación: 2.8.1
 
 ## Resumen
 
