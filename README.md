@@ -4,7 +4,7 @@
 
 ### Matemática lúdica para crianças a partir de 4 anos
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-2.8.0-2EA043)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-2.8.1-2EA043)
 ![Plataformas](https://img.shields.io/badge/plataformas-Chrome%20%C2%B7%20Edge%20%C2%B7%20Firefox%20%C2%B7%20Android%20%C2%B7%20Windows%20%C2%B7%20iOS%20%C2%B7%20Web-0969DA)
 ![Idiomas](https://img.shields.io/badge/idiomas-PT%20%C2%B7%20EN%20%C2%B7%20ES-E16F24)
 ![Offline](https://img.shields.io/badge/100%25-offline-8250DF)
@@ -17,7 +17,7 @@
 | **Dinheiro e troco** | **Painel dos responsáveis** |
 | ![Dinheiro](download/conta-comigo/loja/capturas/captura-4-dinheiro.png) | ![Painel dos responsáveis](download/conta-comigo/loja/capturas/captura-6-painel-responsaveis.png) |
 
-**Desenvolvido por Klivfy Tecnologia** · trilíngue (PT/EN/ES) · funciona sem internet · sem coleta de dados
+**Desenvolvido e mantido por Klivfy Tecnologia e Consultoria em TI LTDA** · trilíngue (PT/EN/ES) · funciona sem internet · sem coleta de dados
 
 </div>
 
@@ -48,13 +48,13 @@ O **Conta Comigo** é um jogo educativo que ensina os primeiros conceitos de mat
 
 A narração usa a síntese de voz do próprio sistema com **seleção inteligente de qualidade**: as vozes são agrupadas de 🌟 naturais → ⚡ neurais/rede → padrão → básicas, priorizando as mais humanas disponíveis (ex.: *"Online (Natural)"* do Edge, *Premium/Enhanced* da Apple, Google de rede) e afastando motores robóticos. As opções mostram a **nota "Voz ativa"**, permitem velocidade e tonalidade por perfil e há **guia gratuito** para instalar vozes melhores em cada plataforma (Edge, Windows, Android, iPhone/Mac e Linux/Piper) — tudo em PT, EN e ES.
 
-## 📥 Downloads diretos — v2.8.0
+## 📥 Downloads diretos — v2.8.1
 
 | Plataforma | Pacote |
 |---|---|
-| 🟢 Chrome / Edge / Brave | [conta-comigo-chrome-2.8.0.zip](download/conta-comigo-chrome-2.8.0.zip) |
-| 🦊 Firefox (128+) | [conta-comigo-firefox-2.8.0.zip](download/conta-comigo-firefox-2.8.0.zip) |
-| 🌐 Web / PWA (computador, Android e iPhone) | [conta-comigo-pwa-2.8.0.zip](download/conta-comigo-pwa-2.8.0.zip) |
+| 🟢 Chrome / Edge / Brave | [conta-comigo-chrome-2.8.1.zip](download/conta-comigo-chrome-2.8.1.zip) |
+| 🦊 Firefox (128+) | [conta-comigo-firefox-2.8.1.zip](download/conta-comigo-firefox-2.8.1.zip) |
+| 🌐 Web / PWA (computador, Android e iPhone) | [conta-comigo-pwa-2.8.1.zip](download/conta-comigo-pwa-2.8.1.zip) |
 | 🤖 Android (app local da Play Store) | AAB gerado pelo CI: *Actions → Android (Capacitor)*; assinatura em [native/android/keystore/README.md](native/android/keystore/README.md) |
 | 🎬 Vídeo promocional (2:19, pt-BR) | [conta-comigo-video-promocional-pt-BR.mp4](download/conta-comigo/loja/video/conta-comigo-video-promocional-pt-BR.mp4) + [legenda](download/conta-comigo/loja/video/conta-comigo-video-promocional-pt-BR.srt) |
 
@@ -63,12 +63,12 @@ A narração usa a síntese de voz do próprio sistema com **seleção inteligen
 ## 📦 Instalação
 
 **Chrome / Edge / Brave**
-1. Baixe `conta-comigo-chrome-2.8.0.zip` (tabela acima) e descompacte
+1. Baixe `conta-comigo-chrome-2.8.1.zip` (tabela acima) e descompacte
 2. Abra `chrome://extensions`, ative o **modo do desenvolvedor**
 3. Clique em **Carregar sem compactação** e escolha a pasta descompactada
 
 **Firefox**
-1. Baixe `conta-comigo-firefox-2.8.0.zip` e descompacte
+1. Baixe `conta-comigo-firefox-2.8.1.zip` e descompacte
 2. Abra `about:debugging#/runtime/this-firefox` → **Carregar extensão temporária**
 3. Selecione qualquer arquivo da pasta descompactada
 
@@ -76,11 +76,11 @@ A narração usa a síntese de voz do próprio sistema com **seleção inteligen
 Instale o app da Google Play. O jogo vai dentro do pacote e roda 100% local, sem internet e sem site. Sem loja, a PWA também funciona no Android (abaixo).
 
 **Web / PWA (computador, Android e iPhone)**
-1. Baixe `conta-comigo-pwa-2.8.0.zip` e hospede a pasta em um endereço https
+1. Baixe `conta-comigo-pwa-2.8.1.zip` e hospede a pasta em um endereço https
 2. Abra no navegador. No Android e no computador o jogo mostra o botão **Instalar**; no iPhone ele ensina **Compartilhar, Adicionar à Tela de Início**
 3. O progresso fica no armazenamento do navegador: faça o backup (💾 ou painel dos responsáveis). No iPhone instalado o backup sai pela folha de compartilhar.
 
-> **Atualização sem perder progresso:** recarregar a extensão (↻ em `chrome://extensions`) preserva estrelas, conquistas e perfis; remover e reinstalar apaga; antes, salve um backup (💾 na tela de Conquistas ou no painel dos responsáveis) e restaure depois. Para confirmar a versão: o **selo `v2.8.0`** aparece no topo do jogo, ao lado de 🔥.
+> **Atualização sem perder progresso:** recarregar a extensão (↻ em `chrome://extensions`) preserva estrelas, conquistas e perfis; remover e reinstalar apaga; antes, salve um backup (💾 na tela de Conquistas ou no painel dos responsáveis) e restaure depois. Para confirmar a versão: o **selo `v2.8.1`** aparece no topo do jogo, ao lado de 🔥.
 
 ## 🔐 Privacidade e público-infância
 
@@ -125,6 +125,7 @@ Os pacotes aparecem como **artefatos na aba Actions** a cada push nos diretório
 
 | Versão | Destaques |
 |---|---|
+| **2.8.1** | Acessibilidade e legibilidade: contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas); textos maiores no painel dos responsáveis, na loja e nas conquistas; botões com nome que começa pelo texto que aparece (controle por voz); dica com contorno tracejado e lâmpada; mapa de domínio com um aviso único antes das primeiras rodadas |
 | **2.8.0** | "Jogar agora": um toque grande na home com a sugestão do dia (chefe, revisão devida ou o modo mais fraco ainda não jogado); boas-vindas na primeira abertura (avatar, nome falado e primeira conta); fim de rodada com barra "faltam N ⭐ para chocar" e conta errada que volta por voz; loja ordenada pelo que a criança já tem, com prévia do tema; missões e conquistas que falam o objetivo; arrastar o objeto para a cesta no modo Contar; vibração leve nos apps; painel com resumo da semana, navegação por seções, mapa de domínio só com 20 questões e semanas em datas; backup com prévia antes de restaurar e desfazer por 7 dias |
 | **2.7.4** | Tipografia e composição: piso de texto de 12 a 13 px (escala sem tamanhos duplicados), objetos do palco crescem em telas grandes, botão 🏠 repetido sai da loja e das conquistas, selo de versão sai da barra da criança |
 | **2.7.3** | Movimento mais gentil: curvas próprias em todas as transições, som do toque no mesmo instante em que o botão afunda, diálogos entram sem quicar, modo calmo mantém o afundar do botão, mascote quica 3 vezes e para, barra de tempo sem recálculo de layout e saída do aviso mais rápida que a entrada |
@@ -142,6 +143,8 @@ Os pacotes aparecem como **artefatos na aba Actions** a cada push nos diretório
 
 ## 📄 Licença
 
-**Software proprietário.** Copyright © 2026 **Klivfy Tecnologia** — Todos os direitos reservados.
+**Software proprietário.** Copyright © 2026 **Klivfy Tecnologia e Consultoria em TI LTDA** — Todos os direitos reservados.
+
+CNPJ 68.027.889/0001-34 · Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150
 
 O código-fonte, a arte, os personagens e a marca **Conta Comigo** pertencem à Klivfy Tecnologia. A cópia, modificação, distribuição ou uso comercial sem autorização prévia por escrito são proibidos. Uso pessoal e familiar das versões oficiais é permitido. Consulte o arquivo [LICENSE](LICENSE) para os termos completos.

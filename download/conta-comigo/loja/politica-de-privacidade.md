@@ -2,7 +2,7 @@
 
 [Português](#pt) · [English](#en) · [Español](#es)
 
-Última atualização: 28 de outubro de 2026 · Versão do aplicativo: 2.8.0
+Última atualização: 22 de dezembro de 2026 · Versão do aplicativo: 2.8.1
 
 ## Princípio geral
 
@@ -52,11 +52,13 @@ O jogo é feito para famílias e crianças. Não coleta dados de crianças, não
 
 ## Alterações e contato
 
-Mudanças nesta política terão nova data e serão citadas nas notas de versão da loja. Dúvidas sobre privacidade: abra uma conversa em <https://github.com/klivfy/Conta-Comigo/issues> (publicador: Klivfy Tecnologia).
+Mudanças nesta política terão nova data e serão citadas nas notas de versão da loja. Dúvidas sobre privacidade: abra uma conversa em <https://github.com/klivfy/Conta-Comigo/issues>
+
+Desenvolvimento, manutenção e publicação: **Klivfy Tecnologia e Consultoria em TI LTDA**, CNPJ 68.027.889/0001-34, Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150.
 
 # Privacy Policy — Count With Me
 
-Last updated: October 28, 2026 · App version: 2.8.0
+Last updated: December 22, 2026 · App version: 2.8.1
 
 ## Summary
 
@@ -96,11 +98,13 @@ The game is made for families and children. It collects no children's data, has 
 
 ## Changes and contact
 
-Changes to this policy will carry a new date and be mentioned in the store release notes. Privacy questions: open a conversation at <https://github.com/klivfy/Conta-Comigo/issues> (publisher: Klivfy Tecnologia).
+Changes to this policy will carry a new date and be mentioned in the store release notes. Privacy questions: open a conversation at <https://github.com/klivfy/Conta-Comigo/issues>
+
+Developed, maintained and published by **Klivfy Tecnologia e Consultoria em TI LTDA**, CNPJ (Brazilian company ID) 68.027.889/0001-34, Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150, Brazil.
 
 # Política de Privacidad — Cuenta Conmigo
 
-Última actualización: 28 de octubre de 2026 · Versión de la aplicación: 2.8.0
+Última actualización: 22 de diciembre de 2026 · Versión de la aplicación: 2.8.1
 
 ## Resumen
 
@@ -140,4 +144,6 @@ El juego está hecho para familias y niños. No recopila datos de niños, no tie
 
 ## Cambios y contacto
 
-Los cambios en esta política llevarán una nueva fecha y se mencionarán en las notas de versión de la tienda. Consultas de privacidad: abre una conversación en <https://github.com/klivfy/Conta-Comigo/issues> (publicador: Klivfy Tecnologia).
+Los cambios en esta política llevarán una nueva fecha y se mencionarán en las notas de versión de la tienda. Consultas de privacidad: abre una conversación en <https://github.com/klivfy/Conta-Comigo/issues>
+
+Desarrollo, mantenimiento y publicación: **Klivfy Tecnologia e Consultoria em TI LTDA**, CNPJ (registro de empresa de Brasil) 68.027.889/0001-34, Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150, Brasil.

@@ -17,7 +17,7 @@ const I18N = {
     ck_track: 'Rastreamento e publicidade', ck_track_d: 'O app não rastreia nem mostra publicidade.',
     ck_save: 'Salvar escolhas', ck_cancel: 'Cancelar', ck_saved: 'Preferências salvas',
     ad_title: 'Só para responsáveis', ad_q: 'Peça a um adulto para resolver: {q}', ad_label: 'Resposta', ad_wrong: 'Resposta incorreta. Tente de novo.',
-    ab_title: 'Sobre e privacidade', ab_dev: 'Desenvolvido por Klivfy', ab_ck: 'Cookies e rastreamento',
+    ab_title: 'Sobre e privacidade', ab_dev: 'Desenvolvido e mantido por Klivfy Tecnologia e Consultoria em TI LTDA', ab_company: 'CNPJ 68.027.889/0001-34 · Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150', ab_ck: 'Cookies e rastreamento',
     v_install: 'Para uma voz mais natural, instale um pacote de voz no aparelho (Configurações, Idioma, Saída de texto para voz).',
     fullscreen: 'Tela cheia', repeat: 'Ouvir de novo', level: 'Nível', auto: 'auto',
     difficulty: 'Dificuldade', q_of: 'Questão {a} de {b}',
@@ -198,7 +198,7 @@ const I18N = {
     danger_title: 'Zona de perigo', danger_note: 'Estas ações apagam dados deste aparelho e não podem ser desfeitas. Baixe um backup antes.',
     s_lang: 'Idioma', s_theme: 'Tema', s_hc: 'Alto contraste', s_dys: 'Fonte para dislexia',
     s_calmo: 'Modo calmo (menos animações)', s_mute: 'Silenciar sons e voz', s_vol: 'Volume',
-    s_rate: 'Velocidade da voz', s_pitch: 'Tom da voz', s_voice: 'Voz da narração',
+    s_rate: 'Velocidade da voz', s_pitch: 'Tom da voz', s_voz_gravada: 'Voz do jogo', vg_aparelho: 'Voz do aparelho', vg_nota: 'A voz do jogo fala contas, contagem e elogios. Histórias e dinheiro usam a voz do aparelho, escolhida abaixo.', vg_feminina: 'Feminina', vg_masculina: 'Masculina', s_voice: 'Voz da narração',
     s_diff: 'Dificuldade das questões', s_timer: 'Cronômetro de pontos',
     s_timer_note: 'Ligado, cada questão tem uma barra de tempo suave: responder rápido e de primeira vale mais pontos. Desligue para jogar sem pressa (a precisão continua valendo pontos).',
     s_goal: 'Meta diária (rodadas, 0 = sem meta)',
@@ -234,7 +234,7 @@ const I18N = {
     ck_track: 'Tracking and advertising', ck_track_d: 'The app does not track anyone or show ads.',
     ck_save: 'Save choices', ck_cancel: 'Cancel', ck_saved: 'Preferences saved',
     ad_title: 'For grown-ups only', ad_q: 'Ask an adult to solve: {q}', ad_label: 'Answer', ad_wrong: 'Wrong answer. Try again.',
-    ab_title: 'About and privacy', ab_dev: 'Developed by Klivfy', ab_ck: 'Cookies and tracking',
+    ab_title: 'About and privacy', ab_dev: 'Developed and maintained by Klivfy Tecnologia e Consultoria em TI LTDA', ab_company: 'CNPJ (Brazilian company ID) 68.027.889/0001-34 · Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150, Brazil', ab_ck: 'Cookies and tracking',
     v_install: 'For a more natural voice, install a voice pack on the device (Settings, Language, Text-to-speech output).',
     fullscreen: 'Fullscreen', repeat: 'Say it again', level: 'Level', auto: 'auto',
     difficulty: 'Difficulty', q_of: 'Question {a} of {b}',
@@ -401,7 +401,7 @@ const I18N = {
     danger_title: 'Danger zone', danger_note: 'These actions erase data on this device and cannot be undone. Download a backup first.',
     s_lang: 'Language', s_theme: 'Theme', s_hc: 'High contrast', s_dys: 'Dyslexia-friendly font',
     s_calmo: 'Calm mode (fewer animations)', s_mute: 'Mute sounds and voice', s_vol: 'Volume',
-    s_rate: 'Voice speed', s_pitch: 'Voice pitch', s_voice: 'Narration voice',
+    s_rate: 'Voice speed', s_pitch: 'Voice pitch', s_voz_gravada: 'Game voice', vg_aparelho: 'Device voice', vg_nota: 'The game voice says sums, counting and praise. Stories and money use the device voice chosen below.', vg_feminina: 'Female', vg_masculina: 'Male', s_voice: 'Narration voice',
     s_diff: 'Question difficulty', s_timer: 'Points timer',
     s_timer_note: 'When on, each question has a gentle time bar: fast, first-try answers earn more points. Turn it off to play without rush (accuracy still earns points).',
     s_goal: 'Daily goal (rounds, 0 = none)',
@@ -437,7 +437,7 @@ const I18N = {
     ck_track: 'Rastreo y publicidad', ck_track_d: 'La app no rastrea ni muestra publicidad.',
     ck_save: 'Guardar elecciones', ck_cancel: 'Cancelar', ck_saved: 'Preferencias guardadas',
     ad_title: 'Solo para adultos', ad_q: 'Pide a un adulto que resuelva: {q}', ad_label: 'Respuesta', ad_wrong: 'Respuesta incorrecta. Inténtalo de nuevo.',
-    ab_title: 'Acerca de y privacidad', ab_dev: 'Desarrollado por Klivfy', ab_ck: 'Cookies y rastreo',
+    ab_title: 'Acerca de y privacidad', ab_dev: 'Desarrollado y mantenido por Klivfy Tecnologia e Consultoria em TI LTDA', ab_company: 'CNPJ (registro de empresa de Brasil) 68.027.889/0001-34 · Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150, Brasil', ab_ck: 'Cookies y rastreo',
     v_install: 'Para una voz más natural, instala un paquete de voz en el dispositivo (Ajustes, Idioma, Salida de texto a voz).',
     fullscreen: 'Pantalla completa', repeat: 'Escuchar otra vez', level: 'Nivel', auto: 'auto',
     difficulty: 'Dificultad', q_of: 'Pregunta {a} de {b}',
@@ -604,7 +604,7 @@ const I18N = {
     danger_title: 'Zona de peligro', danger_note: 'Estas acciones borran datos de este dispositivo y no se pueden deshacer. Descarga una copia antes.',
     s_lang: 'Idioma', s_theme: 'Tema', s_hc: 'Alto contraste', s_dys: 'Fuente para dislexia',
     s_calmo: 'Modo tranquilo (menos animaciones)', s_mute: 'Silenciar sonidos y voz', s_vol: 'Volumen',
-    s_rate: 'Velocidad de la voz', s_pitch: 'Tono de la voz', s_voice: 'Voz de narración',
+    s_rate: 'Velocidad de la voz', s_pitch: 'Tono de la voz', s_voz_gravada: 'Voz del juego', vg_aparelho: 'Voz del dispositivo', vg_nota: 'La voz del juego dice cuentas, conteo y elogios. Historias y dinero usan la voz del dispositivo, elegida abajo.', vg_feminina: 'Femenina', vg_masculina: 'Masculina', s_voice: 'Voz de narración',
     s_diff: 'Dificultad de las preguntas', s_timer: 'Cronómetro de puntos',
     s_timer_note: 'Activado, cada pregunta tiene una barra de tiempo suave: responder rápido y a la primera vale más puntos. Apágalo para jugar sin prisa (la precisión sigue dando puntos).',
     s_goal: 'Meta diaria (rondas, 0 = sin meta)',
@@ -667,13 +667,14 @@ function applyI18nLabels(root) {
 
 /* Números por extenso (0–59) para narração (S21/S22) */
 const NUMW = {
-  pt: { ones: ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'], tens: ['', '', 'vinte','trinta','quarenta','cinquenta'], j: ' e ' },
-  en: { ones: ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'], tens: ['', '', 'twenty','thirty','forty','fifty'], j: '-' },
-  es: { ones: ['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve'], tens: ['', '', 'veinte','treinta','cuarenta','cincuenta'], j: ' y ' },
+  pt: { ones: ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'], tens: ['', '', 'vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'], j: ' e ' },
+  en: { ones: ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'], tens: ['', '', 'twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'], j: '-' },
+  es: { ones: ['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve'], tens: ['', '', 'veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'], j: ' y ' },
 };
 function numWord(lang, n) {
   const d = NUMW[lang] || NUMW.pt;
-  n = Math.max(0, Math.min(59, n | 0));
+  n = Math.max(0, n | 0);
+  if (n > 99) return String(n); // sem tabela por extenso: a voz lê os algarismos no idioma
   if (n < 20) return d.ones[n];
   if (n === 20) return d.tens[2];
   const tI = Math.floor(n / 10), o = n % 10;
