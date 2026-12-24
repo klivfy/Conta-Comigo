@@ -1,6 +1,6 @@
 # Conta Comigo — plataformas e mercados
 
-Relatório de presença futura · 28/10/2026 · versão do jogo 2.8.1
+Relatório de presença futura · 28/10/2026 · versão do jogo 2.8.2
 
 ## 1. Resumo
 
@@ -40,9 +40,9 @@ Detalhes em [`IDENTIFICADORES.md`](IDENTIFICADORES.md). Em resumo:
 
 | Plataforma | Pacote | Identificador | Nome exibido | Idiomas da listagem | Estado |
 |---|---|---|---|---|---|
-| **Chrome / Chromium** | `conta-comigo-chrome-2.8.1.zip` (MV3, service worker) | gerado pela loja | `_locales`: pt-BR (padrão), en, es | textos e imagens prontos nos 3 | Pronto para enviar |
+| **Chrome / Chromium** | `conta-comigo-chrome-2.8.2.zip` (MV3, service worker) | gerado pela loja | `_locales`: pt-BR (padrão), en, es | textos e imagens prontos nos 3 | Pronto para enviar |
 | **Edge** | o mesmo zip | gerado pela Microsoft | igual ao Chrome | prontos nos 3 | Pronto para enviar |
-| **Firefox computador e Android** | `conta-comigo-firefox-2.8.1.zip` (event page, Firefox 128+) | `conta-comigo@klivfy.com` (fixo) | `_locales` nos 3 | prontos nos 3 | 2.8.0 publicada; 2.8.1 pronta |
+| **Firefox computador e Android** | `conta-comigo-firefox-2.8.2.zip` (event page, Firefox 128+) | `conta-comigo@klivfy.com` (fixo) | `_locales` nos 3 | prontos nos 3 | 2.8.0 publicada; 2.8.1 pronta |
 | **Windows 10/11** | Electron 44: instalador NSIS, portátil e MSIX/APPX (x64) | `appId` = `com.klivfy.conta.comigo.matematica`; MSIX pela Partner Center | "Conta Comigo" (o pacote não traduz o nome; a listagem da loja traduz) | prontos nos 3 | Build verde; falta a identidade da Partner Center |
 | **Android (Google Play)** | Capacitor 9 com o jogo dentro do app, `.aab` minSdk 26 / target 37 | `com.klivfy.conta.comigo.matematica` | "Conta Comigo", "Count With Me" e "Cuenta Conmigo" (segue o idioma do aparelho) | prontos nos 3 | `.aab` gerado sem assinatura; falta a chave e o app novo no Console |
 | **iPhone e iPad** | Capacitor 9, iOS 16+, família 1,2 | `com.klivfy.conta.comigo.matematica` | "Conta Comigo" | não preparados | Compila no CI; falta conta Apple |

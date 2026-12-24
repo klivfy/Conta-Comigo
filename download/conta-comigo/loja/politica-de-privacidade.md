@@ -2,7 +2,7 @@
 
 [Português](#pt) · [English](#en) · [Español](#es)
 
-Última atualização: 22 de dezembro de 2026 · Versão do aplicativo: 2.8.1
+Última atualização: 24 de dezembro de 2026 · Versão do aplicativo: 2.8.2
 
 ## Princípio geral
 
@@ -29,7 +29,7 @@ A área dos responsáveis pode gerar um arquivo de backup do progresso, salvo on
 
 ## Narração por voz
 
-A narração usa somente a síntese de voz do próprio navegador ou sistema (`speechSynthesis`), com as vozes já instaladas no aparelho. O texto falado é sintetizado no dispositivo. Se o sistema oferecer uma voz que depende de conexão, quem a fornece é o fabricante do sistema, não o Conta Comigo.
+A narração toca áudios gravados que vêm no próprio jogo. Onde não há gravação, ou se o responsável escolher a voz do aparelho, usa a síntese de voz do navegador ou sistema (`speechSynthesis`), e o texto é sintetizado no dispositivo. Se o sistema oferecer uma voz que depende de conexão, quem a fornece é o fabricante do sistema, não o Conta Comigo.
 
 ## Senha dos responsáveis
 
@@ -58,7 +58,7 @@ Desenvolvimento, manutenção e publicação: **Klivfy Tecnologia e Consultoria 
 
 # Privacy Policy — Count With Me
 
-Last updated: December 22, 2026 · App version: 2.8.1
+Last updated: December 24, 2026 · App version: 2.8.2
 
 ## Summary
 
@@ -80,7 +80,7 @@ The parents' area can create a progress backup file saved wherever the parent ch
 
 ## Voice narration
 
-Narration uses only the browser's or system's own speech synthesis (`speechSynthesis`) with voices already installed on the device. If the system offers an online voice, it is provided by the system vendor, not by Count With Me.
+Narration plays recorded audio included in the game itself. Where there is no recording, or if the adult chooses the device voice, it uses the browser's or system's speech synthesis (`speechSynthesis`) on the device. If the system offers an online voice, it is provided by the system vendor, not by Count With Me.
 
 ## Parents' password
 
@@ -104,7 +104,7 @@ Developed, maintained and published by **Klivfy Tecnologia e Consultoria em TI L
 
 # Política de Privacidad — Cuenta Conmigo
 
-Última actualización: 22 de diciembre de 2026 · Versión de la aplicación: 2.8.1
+Última actualización: 24 de diciembre de 2026 · Versión de la aplicación: 2.8.2
 
 ## Resumen
 
@@ -126,7 +126,7 @@ El área de las familias puede crear un archivo de copia del progreso, guardado 
 
 ## Narración por voz
 
-La narración usa solo la síntesis de voz del propio navegador o sistema (`speechSynthesis`), con las voces ya instaladas en el dispositivo. Si el sistema ofrece una voz en línea, la proporciona el fabricante del sistema, no Cuenta Conmigo.
+La narración reproduce audios grabados incluidos en el propio juego. Donde no hay grabación, o si el responsable elige la voz del dispositivo, usa la síntesis de voz del navegador o sistema (`speechSynthesis`) en el dispositivo. Si el sistema ofrece una voz en línea, la proporciona el fabricante del sistema, no Cuenta Conmigo.
 
 ## Contraseña de las familias
 

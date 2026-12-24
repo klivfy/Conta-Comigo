@@ -1,4 +1,4 @@
-# Conta Comigo v2.8.1 — Listagem para o Firefox Add-ons (AMO)
+# Conta Comigo v2.8.2 — Listagem para o Firefox Add-ons (AMO)
 
 Textos prontos para copiar e colar em
 <https://addons.mozilla.org/developers/> → *Editar detalhes do produto*.
@@ -48,8 +48,8 @@ OBSERVAÇÕES
 • A extensão substitui a página de nova aba por um desafio rápido de matemática. Dá para desligar o desafio na própria página; para voltar à nova aba padrão do Firefox, desative ou remova a extensão.
 • Atalho de teclado para abrir o jogo: Ctrl+Shift+U (Command+Shift+U no Mac).
 
-**Notas da versão 2.8.1:**
-Novidades da 2.8.1: acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
+**Notas da versão 2.8.2:**
+Novidades da 2.8.2: vozes gravadas novas, feminina e masculina, agora também nas histórias e no dinheiro. Também: acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
 
 **Categoria sugerida:** Games & Entertainment (alternativa: Other)
 **Etiquetas (tags):** matemática, crianças, educação, jogo, contar, aprendizado, offline, infantil
@@ -95,8 +95,8 @@ NOTES
 • The extension replaces the new tab page with a quick math challenge. You can turn the challenge off on that page; to get Firefox's default new tab back, disable or remove the extension.
 • Keyboard shortcut to open the game: Ctrl+Shift+U (Command+Shift+U on Mac).
 
-**Release notes 2.8.1:**
-What's new in 2.8.1: accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
+**Release notes 2.8.2:**
+What's new in 2.8.2: new recorded female and male voices, now also in story problems and money. Also: accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
 
 ---
 
@@ -138,8 +138,8 @@ PRIVACIDAD
 NOTAS
 • La extensión reemplaza la página de nueva pestaña por un desafío rápido de matemática. Puedes apagar el desafío en esa misma página; para recuperar la nueva pestaña predeterminada de Firefox, desactiva o elimina la extensión.
 
-**Notas de la versión 2.8.1:**
-Novedades de la 2.8.1: accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
+**Notas de la versión 2.8.2:**
+Novedades de la 2.8.2: nuevas voces grabadas, femenina y masculina, ahora también en los problemas narrados y el dinero. También: accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
 
 ---
 
