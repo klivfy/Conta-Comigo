@@ -15,13 +15,13 @@ download/conta-comigo-pwa/      ← PWA autocontida (gerada; fora do Git)
         ├─► GitHub Pages ──► https://klivfy.github.io/Conta-Comigo/
         │                      (workflow: .github/workflows/pages.yml)
         │
-        ├─► native/android/   ← Capacitor 8, jogo dentro do APK/AAB (voz, armazenamento e backup nativos)
+        ├─► native/android/   ← Capacitor 9, jogo dentro do APK/AAB (voz, armazenamento e backup nativos)
         │                      (workflow: .github/workflows/android.yml → APK + AAB)
         │
         ├─► native/windows/   ← Electron + electron-builder
         │                      (workflow: .github/workflows/windows.yml → instalador NSIS + portable)
         │
-        └─► native/ios/       ← Capacitor 8 (voz e armazenamento nativos) — Fase 6.5
+        └─► native/ios/       ← Capacitor 9 (voz e armazenamento nativos) — Fase 6.5
                                (workflow: .github/workflows/ios.yml → build de teste sem assinatura)
 ```
 
@@ -46,11 +46,11 @@ Administração no repositório — clique manual, sem custo).
 
 ```
 native/android/
-├── package.json             Capacitor 8 + plugins: Preferences, TextToSpeech, Filesystem, Share, App, Haptics
+├── package.json             Capacitor 9 + plugins: Preferences, TextToSpeech, Filesystem, Share, App, Haptics
 ├── capacitor.config.json    appId com.klivfy.conta.comigo.matematica · webDir www · barras do sistema
 ├── www/                     o jogo (gerado por scripts/build_android_www.py; fora do Git)
 ├── keystore/README.md       upload key (o .jks nunca entra no Git)
-└── android/                 projeto Gradle (AGP 8.13.2, compileSdk/targetSdk 36, minSdk 24, R8)
+└── android/                 projeto Gradle (AGP 9.4.1, compileSdk/targetSdk 37, minSdk 26, R8)
 ```
 
 **Por que saiu a TWA.** A TWA abria `https://klivfy.github.io/Conta-Comigo/` e dependia de três coisas fora do app: o site publicado no GitHub Pages, o `assetlinks.json` na **raiz** do domínio (`klivfy.github.io/.well-known/`, que exige outro repositório) e o fingerprint da chave de assinatura do Google nesse arquivo. Sem as três, o app abria uma página 404 com barra de endereço. No Capacitor o jogo é servido de dentro do pacote (`https://localhost`), então funciona offline desde a primeira abertura e não depende de site, domínio ou fingerprint.
@@ -65,7 +65,7 @@ Dentro do app, `engine.js` detecta o Capacitor e usa os plugins nativos:
 | **Voltar** | — | botão Voltar do Android (**App**): fecha o balão, volta da tela para o início e, no início, minimiza o app. Com um aviso aberto não faz nada (a pausa de descanso não pode ser pulada) |
 | **Barras do sistema** | — | o jogo fica de borda a borda e respeita `env(safe-area-inset-*)`; os ícones das barras ficam claros nos temas escuros (Espaço, alto contraste) |
 
-Gerar e abrir (precisa de JDK 21 e do Android SDK 36; o Android Studio traz os dois):
+Gerar e abrir (precisa de JDK 21 e do Android SDK 37; o Android Studio traz os dois):
 
 ```bash
 python3 scripts/build_android_www.py   # PWA → native/android/www, ícones e abertura da marca

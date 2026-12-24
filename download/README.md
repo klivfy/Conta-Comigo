@@ -40,7 +40,7 @@ Versões carregadas manualmente **não se atualizam sozinhas** — se o jogo par
 
 - **Contagem no idioma do jogo**: ao tocar nos objetos para contar, a narração fala "one, two, three" em inglês e "uno, dos, tres" em espanhol (antes falava sempre em português).
 - **Identificador único** `com.klivfy.conta.comigo.matematica` em Android, iPhone/iPad/Mac e Windows (regra em `IDENTIFICADORES.md`, conferida pelo `sync_check`). O Firefox mantém `conta-comigo@klivfy.com`.
-- **Android**: `minSdk` 24 e `targetSdk` 36 (exigências do Google Play), R8 ligado com arquivo de desofuscação no `.aab` (0,8 MB) e AGP 8.13.2.
+- **Android**: `minSdk` 26 (Android 8.0) e `targetSdk` 37 (mínimos do Capacitor 9), R8 ligado com arquivo de desofuscação no `.aab` (0,8 MB) e AGP 9.4.1.
 - **Windows**: arquivos renomeados para `conta-comigo-windows-<versão>-x64-<instalador|portatil|loja>`; o instalador usa o identificador novo.
 - **Lojas**: pacote de publicação das 5 lojas em pt, en e es (`conta-comigo/loja/`), política de privacidade trilíngue e vídeo promocional.
 
