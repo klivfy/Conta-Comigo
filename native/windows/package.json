@@ -1,7 +1,7 @@
 {
   "name": "conta-comigo",
   "productName": "Conta Comigo",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "description": "Jogo educativo de matemática para crianças a partir de 4 anos — 100% offline, sem coleta de dados",
   "author": "Klivfy Tecnologia",
   "license": "UNLICENSED",
@@ -9,7 +9,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis portable appx --publish never"
+    "dist": "electron-builder --win nsis portable appx --x64 --arm64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage deb snap --x64 --publish never"
   },
   "devDependencies": {
     "electron": "^45.6.2",
@@ -25,7 +26,8 @@
     "files": [
       "main.js",
       "app/**/*",
-      "build/icon.ico"
+      "build/icon.ico",
+      "build/icon.png"
     ],
     "win": {
       "icon": "build/icon.ico",
@@ -33,19 +35,22 @@
         {
           "target": "nsis",
           "arch": [
-            "x64"
+            "x64",
+            "arm64"
           ]
         },
         {
           "target": "portable",
           "arch": [
-            "x64"
+            "x64",
+            "arm64"
           ]
         },
         {
           "target": "appx",
           "arch": [
-            "x64"
+            "x64",
+            "arm64"
           ]
         }
       ],
@@ -57,7 +62,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Conta Comigo"
+      "shortcutName": "Conta Comigo",
+      "buildUniversalInstaller": false
     },
     "portable": {
       "artifactName": "conta-comigo-windows-${version}-${arch}-portatil.${ext}"
@@ -74,6 +80,39 @@
         "es-ES"
       ],
       "artifactName": "conta-comigo-windows-${version}-${arch}-loja.${ext}"
-    }
-  }
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Education",
+      "executableName": "conta-comigo-matematica",
+      "synopsis": "Matemática de brincar para crianças",
+      "maintainer": "Klivfy Tecnologia e Consultoria em TI LTDA",
+      "vendor": "Klivfy Tecnologia e Consultoria em TI LTDA",
+      "artifactName": "conta-comigo-linux-${version}-${arch}.${ext}",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "snap",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "syncDesktopName": true
+    },
+    "publish": null
+  },
+  "homepage": "https://klivfy.com",
+  "desktopName": "conta-comigo-matematica.desktop"
 }

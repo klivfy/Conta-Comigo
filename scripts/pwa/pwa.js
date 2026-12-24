@@ -84,3 +84,18 @@
   window.addEventListener('appinstalled', () => { remember(); deferred = null; remove(); });
   if (isIOS()) build('ios');
 }());
+
+/* voz gravada sem internet: o service worker baixa os áudios da voz e do idioma escolhidos */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  let ultima = '';
+  function baixar() {
+    if (typeof vozArquivos !== 'function' || !DB.profiles.length || G().voiceOn === false) return;
+    const arquivos = vozArquivos();
+    const chave = arquivos.length + (arquivos[0] || '');
+    if (!arquivos.length || chave === ultima) return;
+    navigator.serviceWorker.ready.then((r) => { if (r.active) { ultima = chave; r.active.postMessage({ tipo: 'baixar-voz', arquivos }); } }).catch(() => { /* ignora */ });
+  }
+  window.addEventListener('load', () => setTimeout(baixar, 3000)); // depois da tela inicial pronta
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) baixar(); });
+})();

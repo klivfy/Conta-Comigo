@@ -220,6 +220,10 @@ function renderOptions() {
   $('#set-diff').value = String(g.diffMode);
   $('#set-unlock').checked = !!g.unlockAll;
   $('#set-newtab').checked = !!g.newtabOn;
+  // pacote do Opera: sem página inicial própria (o navegador não deixa), a opção não aparece
+  if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getManifest && !chrome.runtime.getManifest().chrome_url_overrides) {
+    $('#row-newtab').classList.add('hidden'); $('#note-newtab').classList.add('hidden');
+  }
   $('#set-timer').checked = !!g.timer; // v2.8.0: desligado por padrão
   $('#set-lang').value = g.lang || 'pt';
   $('#set-mute').checked = !!g.mute;
@@ -242,6 +246,10 @@ function renderOptions() {
   $('#set-rate').value = String(Math.round((g.vRate || VOICE_RATE) * 100));
   $('#set-pitch').value = String(Math.round((g.vPitch || VOICE_PITCH) * 100));
   fillVoices();
+  // voz gravada: a linha só aparece quando o pacote traz áudio deste idioma
+  $('#row-voz-gravada').classList.toggle('hidden', !temVozGravada(g.lang));
+  $('#note-voz-gravada').classList.toggle('hidden', !temVozGravada(g.lang));
+  $('#set-voz-gravada').innerHTML = vozGravadaHtml(g.vozGravada);
   const thSel = $('#set-theme');
   // tema comprado na loja (Oceano, Doces, Neve) aparece no seletor para não ficar em branco
   const cur = g.theme || 'auto';
@@ -267,7 +275,7 @@ function renderOptions() {
   paintSyncStatus();
   renderSec();
   $('#imp-area').placeholder = t('imp_ph');
-  $('#opt-version').textContent = t('version') + ': ' + (window.ccVersion ? window.ccVersion() : '2.8.0');
+  $('#opt-version').textContent = t('version') + ': ' + (window.ccVersion ? window.ccVersion() : '2.8.1');
 }
 
 /* ---------- painel (S26 + S09) ---------- */
@@ -331,6 +339,14 @@ function needsBackupNudge(p) {
   return (Number(p.stars) || 0) >= 30 && (!last || Date.now() - last >= 14 * 86400000);
 }
 
+/* ---------- vozes gravadas ---------- */
+function temVozGravada(lang) { return VOZES_GRAVADAS.some((v) => vozIndice(lang, v)); }
+function vozGravadaHtml(sel, comPadrao) {
+  const itens = ['aparelho'].concat(VOZES_GRAVADAS.filter((v) => vozIndice(G().lang, v))).map((v) => [v, t('vg_' + v)]);
+  if (comPadrao) itens.unshift(['', t('pp_default')]);
+  return itens.map((i) => '<option value="' + i[0] + '"' + (sel === i[0] ? ' selected' : '') + '>' + escHtml(i[1]) + '</option>').join('');
+}
+
 /* ---------- perfis (S27) + voz por perfil (v2.4, A-179) ---------- */
 /* v2.6: escapa o nome da voz (nomes do SO podem conter aspas/“&”) */
 function escVoz(s) {
@@ -368,6 +384,7 @@ function renderProfList() {
       '<span class="pp-t">🎙️ ' + t('pp_voice') + '</span>' +
       '<label for="pp-rate">' + t('s_rate') + '</label><input id="pp-rate" type="range" min="60" max="160" step="5" value="' + Math.round((pf.vRate != null ? pf.vRate : (g.vRate || VOICE_RATE)) * 100) + '" data-pprate="' + escHtml(pf.id) + '">' +
       '<label for="pp-pitch">' + t('s_pitch') + '</label><input id="pp-pitch" type="range" min="50" max="200" step="5" value="' + Math.round((pf.vPitch != null ? pf.vPitch : (g.vPitch || VOICE_PITCH)) * 100) + '" data-pppitch="' + escHtml(pf.id) + '">' +
+      (temVozGravada(g.lang) ? '<select aria-label="' + escHtml(t('s_voz_gravada')) + '" data-ppgravada="' + escHtml(pf.id) + '">' + vozGravadaHtml(pf.vozGravada || '', true) + '</select>' : '') +
       '<select aria-label="' + escHtml(t('s_voice')) + '" data-ppvoice="' + escHtml(pf.id) + '">' + voiceOptionsHtml(pf.vVoice || '') + '</select>' +
       '<button class="mini-btn ghost" data-ppreset="' + escHtml(pf.id) + '">' + t('pp_default') + '</button>' +
       '</div>'
@@ -410,10 +427,16 @@ function renderProfList() {
     const pf = DB.profiles.find((x) => x.id === sel.dataset.ppvoice);
     if (pf) { pf.vVoice = sel.value; saveState(true); toastOpt('🎙️ ' + t('pp_saved')); }
   }));
+  $$('#prof-list [data-ppgravada]').forEach((sel) => sel.addEventListener('change', () => {
+    const pf = DB.profiles.find((x) => x.id === sel.dataset.ppgravada);
+    if (!pf) return;
+    pf.vozGravada = sel.value; // '' = padrão geral
+    saveState(true); toastOpt('🎙️ ' + t('pp_saved'));
+  }));
   $$('#prof-list [data-ppreset]').forEach((b) => b.addEventListener('click', () => {
     const pf = DB.profiles.find((x) => x.id === b.dataset.ppreset);
     if (pf) {
-      delete pf.vRate; delete pf.vPitch; delete pf.vVoice;
+      delete pf.vRate; delete pf.vPitch; delete pf.vVoice; delete pf.vozGravada;
       saveState(true); renderProfList(); toastOpt('🎙️ ' + t('pp_default'));
     }
   }));
@@ -580,6 +603,7 @@ function bindOptions() {
   $('#set-vol').addEventListener('input', (e) => { G().volume = Number(e.target.value) / 100; set(); });
   $('#set-rate').addEventListener('input', (e) => { G().vRate = Number(e.target.value) / 100; set(); });
   $('#set-pitch').addEventListener('input', (e) => { G().vPitch = Number(e.target.value) / 100; set(); });
+  $('#set-voz-gravada').addEventListener('change', (e) => { G().vozGravada = e.target.value; set(); });
   $('#set-voice').addEventListener('change', (e) => { G().vVoice = e.target.value; set(); });
   $('#set-theme').addEventListener('change', (e) => { G().theme = e.target.value; set(); renderOptions(); });
   $('#set-hc').addEventListener('change', (e) => { G().contrast = e.target.value; set(); renderOptions(); });
