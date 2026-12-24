@@ -238,4 +238,4 @@ Duas varreduras com a skill anti-vicio-design: a primeira lendo o código, a seg
   - [eu] capturas nos tamanhos da Apple (iPhone 1290x2796 ou 1320x2868; iPad 2064x2752 ou 2048x2732) com `scripts/loja_capturas.cjs`;
   - Kids Category e App Privacy já estão descritas no roteiro da loja.
 
-**2.8.2 (24/12/2026):** vozes gravadas trocadas do ElevenLabs para o Kokoro-82M, agora também nas histórias e no dinheiro (PR #44). `versionCode` 282, zips de Chrome, Firefox, Opera e PWA refeitos (cerca de 60 MB cada). Sem envio às lojas.
+**2.8.2 (24/12/2026):** vozes gravadas trocadas do ElevenLabs para o Kokoro-82M, agora também nas histórias e no dinheiro (PR #44). `versionCode` 282, áudios a 24 kbps e zips de Chrome, Firefox, Opera e PWA refeitos (cerca de 34 MB cada). Sem envio às lojas.

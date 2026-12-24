@@ -149,7 +149,7 @@ async function gerar(sint, voz, partes, dir, tmp) {
     a = Math.max(cortes[i], a - 880); b = Math.min(cortes[i + 1], b + 1760);
     const out = new Int16Array(Math.max(0, b - a));
     for (let k = 0; k < out.length; k++) out[k] = Math.round(pcm[a + k] * ganho * Math.min(1, k / 220, (out.length - k) / 440));
-    ffmpeg(['-f', 's16le', '-ar', String(HZ), '-ac', '1', '-i', 'pipe:0', '-ar', '32000', '-b:a', '48k', '-map_metadata', '-1', path.join(dir, arquivo(p))],
+    ffmpeg(['-f', 's16le', '-ar', String(HZ), '-ac', '1', '-i', 'pipe:0', '-ar', '24000', '-b:a', '24k', '-map_metadata', '-1', path.join(dir, arquivo(p))],
       Buffer.from(out.buffer));
   });
 }

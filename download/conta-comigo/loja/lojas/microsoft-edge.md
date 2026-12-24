@@ -1,6 +1,6 @@
 # Microsoft Edge Add-ons — Conta Comigo 2.8.2
 
-Painel: <https://partner.microsoft.com/dashboard/microsoftedge/overview> · Pacote: o **mesmo** zip do Chrome, `download/conta-comigo-chrome-2.8.2.zip` (o Edge é baseado em Chromium e aceita MV3 com service worker). O zip tem cerca de 60 MB; há um relato não confirmado de que o envio pelo painel falha acima de cerca de 35 MB.
+Painel: <https://partner.microsoft.com/dashboard/microsoftedge/overview> · Pacote: o **mesmo** zip do Chrome, `download/conta-comigo-chrome-2.8.2.zip` (o Edge é baseado em Chromium e aceita MV3 com service worker). O zip tem cerca de 34 MB; há um relato não confirmado de que o envio pelo painel falha acima de cerca de 35 MB.
 
 ## Dados gerais
 

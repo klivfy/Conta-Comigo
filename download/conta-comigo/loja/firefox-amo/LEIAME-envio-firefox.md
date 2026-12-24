@@ -2,7 +2,7 @@
 
 ## 1. O arquivo a enviar
 
-`download/conta-comigo-firefox-2.8.2.zip` (≈ 60 MB, `manifest.json` na raiz)
+`download/conta-comigo-firefox-2.8.2.zip` (≈ 34 MB, `manifest.json` na raiz)
 
 Gerado por `python3 scripts/build_packages.py`. Não contém `demo.html`, `web/`
 nem `loja/`. Não há minificação, transpilação nem bibliotecas de terceiros, então
