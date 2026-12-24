@@ -13,7 +13,7 @@
     "dist:linux": "electron-builder --linux AppImage deb snap --x64 --publish never"
   },
   "devDependencies": {
-    "electron": "^44.9.2",
+    "electron": "^45.6.2",
     "electron-builder": "^26.18.0"
   },
   "build": {
