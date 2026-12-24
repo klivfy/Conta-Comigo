@@ -13,7 +13,7 @@ Tudo sai de `download/conta-comigo/`. Os builds (`download/conta-comigo-pwa/` e 
 - `python scripts/build_packages.py`: zips da Chrome e do Firefox (`download/*.zip`). O manifest do Firefox é montado no script.
 - `python scripts/build_pwa.py`: a PWA, que também é a base do Windows (Electron, em `native/windows/`) e do iOS (Capacitor, via `scripts/build_ios_www.py`).
 - `python scripts/build_android_www.py`: o jogo para o app Android (Capacitor, em `native/android/`), com ícones e abertura; depois `npx cap sync android`. O jogo vai dentro do APK/AAB, sem depender do site. Keystore **nunca** entra no Git.
-- `node scripts/build_voice.cjs`: lista e grava as vozes feminina e masculina (`audio/` e `js/voz-indice.js`, ambos no Git). Mudou um texto falado? Rode com `--gerar` (precisa de `ELEVENLABS_API_KEY` e ffmpeg); sem isso, a frase cai na voz do aparelho.
+- `node scripts/build_voice.cjs`: lista e grava as vozes feminina e masculina (`audio/` e `js/voz-indice.js`, ambos no Git) com o Kokoro-82M (Apache 2.0), na própria máquina, sem chave e sem custo. Mudou um texto falado? Rode com `--gerar` (precisa de ffmpeg e de `CC_PYTHON` com `scripts/requirements-voz.txt`; detalhes no topo do script); sem isso, a frase cai na voz do aparelho.
 
 ## Variantes de página
 `game.html` (página cheia, `body.page-mode`), `popup.html` (popup 400×600 da extensão) e `web/index.html` (versão para escolas, com caminhos `../`) têm **a mesma marcação** dentro do `<body>`. `scripts/sync_check.cjs` confere isso. Também existem `options.html` (painel dos responsáveis, atrás da senha), `newtab.html` e `demo.html`.

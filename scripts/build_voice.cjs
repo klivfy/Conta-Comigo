@@ -1,22 +1,26 @@
-/* Lista e gera os áudios das vozes gravadas (ElevenLabs), em download/conta-comigo/audio/.
-   Sem --gerar, só conta o que falta, sem chamar a API. Precisa de ffmpeg.
-   ELEVENLABS_API_KEY=... node scripts/build_voice.cjs --gerar [pt|en|es] [feminina|masculina]
-   --indice refaz só js/voz-indice.js. Mudou um texto falado? Rode de novo: gera só o que falta. */
+/* Lista e gera os áudios das vozes gravadas (Kokoro-82M, Apache 2.0), em download/conta-comigo/audio/.
+   Sem --gerar, só conta o que falta. Para gerar precisa de ffmpeg e, uma vez, do Python (3.10 a 3.12):
+     python -m venv .venv-voz && .venv-voz/bin/pip install -r scripts/requirements-voz.txt
+     CC_PYTHON=.venv-voz/bin/python node scripts/build_voice.cjs --gerar [pt|en|es] [feminina|masculina]
+   Roda na própria máquina, sem chave e sem custo (o modelo é baixado na primeira vez).
+   --indice refaz só js/voz-indice.js. Mudou um texto falado? Rode de novo: gera só o que falta.
+   Trocou de voz ou de modelo? Apague audio/ antes, senão o que já existe fica. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { spawnSync } = require('child_process');
+const os = require('os');
+const readline = require('readline');
+const { spawn, spawnSync } = require('child_process');
 const { loadEngine } = require('../tests/load-engine.cjs');
 
 const APP = path.join(__dirname, '..', 'download', 'conta-comigo');
-const VOZES = { feminina: 'wnIF8T6nt7nys2cNJJ15', masculina: 'TN0q02MsSRDjsSlCUISw' };
+const VOZES = ['feminina', 'masculina']; // o nome da voz no modelo está em voz_kokoro.py
 const IDIOMAS = ['pt', 'en', 'es'];
 
 /* Gravações de um idioma. Cada uma é uma frase natural, cortada depois nos trechos que o app
    toca: [["Quanto é vinte", "mais treze?"], ...]. Gravar a frase inteira evita número solto
-   engolido e dá a entonação certa aos pedaços. Histórias, dinheiro e pontos ficam na voz do
-   aparelho. "Orgulhosa" só entra na voz feminina. */
+   engolido e dá a entonação certa aos pedaços. Pontos ficam na voz do aparelho. "Orgulhosa" só entra na voz feminina. */
 function tomadas(E, lang, voz) {
   const lista = JSON.parse(E.ev(`(() => {
     LANG = '${lang}';
@@ -100,16 +104,28 @@ function rms(pcm, i) {
   return Math.sqrt(s / Math.max(1, c));
 }
 
-async function gerar(voz, partes, dir, chave) {
-  const texto = frase(partes);
-  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOZES[voz]}/with-timestamps?output_format=mp3_44100_128`, {
-    method: 'POST',
-    headers: { 'xi-api-key': chave, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text: texto, model_id: 'eleven_multilingual_v2' }),
-  });
-  if (!r.ok) throw new Error(`ElevenLabs ${r.status}: ${(await r.text()).slice(0, 300)}`);
-  const { audio_base64: b64, alignment: al } = await r.json();
-  const cru = ffmpeg(['-i', 'pipe:0', '-ac', '1', '-ar', String(HZ), '-f', 's16le', '-'], Buffer.from(b64, 'base64'));
+/* um processo Python fica aberto por idioma, para carregar o modelo uma vez só */
+function sintetizador(lang) {
+  const p = spawn(process.env.CC_PYTHON || 'python3', [path.join(__dirname, 'voz_kokoro.py'), lang], { stdio: ['pipe', 'pipe', 'inherit'] });
+  const linhas = readline.createInterface({ input: p.stdout })[Symbol.asyncIterator]();
+  let falha = null;
+  p.on('error', (e) => { falha = e; });
+  p.stdin.on('error', () => { /* o processo morreu: o erro sai na leitura */ });
+  return {
+    async pedir(pedido) {
+      p.stdin.write(JSON.stringify(pedido) + '\n');
+      const { value, done } = await linhas.next();
+      if (done) throw falha || new Error('voz_kokoro.py parou (veja a mensagem acima).');
+      return JSON.parse(value);
+    },
+    fechar: () => p.stdin.end(),
+  };
+}
+
+async function gerar(sint, voz, partes, dir, tmp) {
+  const wav = path.join(tmp, 'frase.wav');
+  const { cortes: emendas } = await sint.pedir({ voz, partes, saida: wav });
+  const cru = ffmpeg(['-i', wav, '-ac', '1', '-ar', String(HZ), '-f', 's16le', '-']);
   const pcm = new Int16Array(cru.buffer.slice(cru.byteOffset, cru.byteOffset + (cru.length & ~1)));
   /* volume igual em todas as frases: média das partes faladas em -20 dBFS, sem estourar o pico */
   let soma = 0, qtd = 0, pico = 1;
@@ -118,12 +134,9 @@ async function gerar(voz, partes, dir, chave) {
   const ganho = Math.min(3277 / Math.sqrt(soma / Math.max(1, qtd)), 27500 / pico);
   /* corta no ponto mais silencioso entre o fim de um pedaço e o começo do outro */
   const cortes = [0];
-  let pos = 0;
-  partes.slice(0, -1).forEach((p) => {
-    pos = texto.indexOf(p, pos) + p.length;
-    const prox = texto.indexOf(' ', pos) + 1;
-    const de = Math.round((al.character_end_times_seconds[pos - 1] - 0.03) * HZ);
-    const ate = Math.round((al.character_start_times_seconds[prox] + 0.03) * HZ);
+  emendas.forEach(([fim, inicio]) => {
+    const de = Math.round((fim - 0.03) * HZ);
+    const ate = Math.round((inicio + 0.03) * HZ);
     let melhor = de, menor = Infinity;
     for (let i = de; i <= Math.max(de, ate); i += 110) { const e = rms(pcm, i); if (e < menor) { menor = e; melhor = i; } }
     cortes.push(melhor);
@@ -143,7 +156,7 @@ async function gerar(voz, partes, dir, chave) {
 
 function gravarIndice(E) {
   const indice = {};
-  for (const lang of IDIOMAS) for (const voz of Object.keys(VOZES)) {
+  for (const lang of IDIOMAS) for (const voz of VOZES) {
     const dir = path.join(APP, 'audio', lang, voz);
     for (const txt of trechos(E, lang, voz)) {
       if (fs.existsSync(path.join(dir, arquivo(txt)))) ((indice[lang] = indice[lang] || {})[voz] = indice[lang][voz] || {})[txt] = arquivo(txt);
@@ -157,35 +170,41 @@ async function main(args) {
   const E = loadEngine();
   const escolhe = (todos) => { const r = todos.filter((x) => args.includes(x)); return r.length ? r : todos; };
   const falta = [];
-  for (const lang of escolhe(IDIOMAS)) for (const voz of escolhe(Object.keys(VOZES))) {
+  for (const lang of escolhe(IDIOMAS)) for (const voz of escolhe(VOZES)) {
     const dir = path.join(APP, 'audio', lang, voz);
     const tem = new Set(trechos(E, lang, voz).filter((x) => fs.existsSync(path.join(dir, arquivo(x)))));
     const antes = falta.length;
     for (const partes of tomadas(E, lang, voz)) {
       if (partes.every((p) => tem.has(p))) continue;
       partes.forEach((p) => tem.add(p));
-      falta.push({ voz, partes, dir });
+      falta.push({ lang, voz, partes, dir });
     }
     const novas = falta.slice(antes);
     console.log(`${lang} ${voz}: ${trechos(E, lang, voz).length} trechos, faltam ${novas.length} frases (${novas.reduce((s, f) => s + frase(f.partes).length, 0)} caracteres)`);
   }
   console.log(`total a gerar: ${falta.reduce((s, f) => s + frase(f.partes).length, 0)} caracteres`);
   if (args.includes('--gerar')) {
-    const chave = process.env.ELEVENLABS_API_KEY;
-    if (!chave) throw new Error('Falta ELEVENLABS_API_KEY.');
-    /* três por vez; o que já foi gravado fica, então dá para repetir o comando */
-    const trabalha = async () => {
-      for (let f = falta.shift(); f; f = falta.shift()) {
-        fs.mkdirSync(f.dir, { recursive: true });
-        try { await gerar(f.voz, f.partes, f.dir, chave); } catch (e) { falta.length = 0; throw e; }
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cc-voz-'));
+    try {
+      /* o que já foi gravado fica, então dá para repetir o comando */
+      for (const lang of IDIOMAS) {
+        const doIdioma = falta.filter((f) => f.lang === lang);
+        if (!doIdioma.length) continue;
+        const sint = sintetizador(lang);
+        try {
+          for (const [i, f] of doIdioma.entries()) {
+            fs.mkdirSync(f.dir, { recursive: true });
+            await gerar(sint, f.voz, f.partes, f.dir, tmp);
+            if ((i + 1) % 250 === 0 || i + 1 === doIdioma.length) console.log(`${lang}: ${i + 1}/${doIdioma.length}`);
+          }
+        } finally { sint.fechar(); }
       }
-    };
-    const r = await Promise.allSettled([trabalha(), trabalha(), trabalha()]);
-    gravarIndice(E);
-    const erro = r.find((x) => x.status === 'rejected');
-    if (erro) throw erro.reason;
+    } finally {
+      gravarIndice(E);
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   } else if (args.includes('--indice')) gravarIndice(E);
 }
 
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
-module.exports = { trechos, gerar, arquivo };
+module.exports = { trechos, arquivo };

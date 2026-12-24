@@ -42,3 +42,6 @@ node_modules/
 # saídas de trabalho das skills de design (capturas, relatórios)
 .taste-skill/
 .impeccable/
+
+# ambiente Python para gravar as vozes
+.venv-voz/

@@ -1,0 +1,6 @@
+# Só para gravar as vozes (scripts/build_voice.cjs --gerar). Python 3.10 a 3.12.
+kokoro==0.9.4
+misaki[en]==0.9.4
+soundfile==0.13.1
+torch>=2.2,<2.9
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
