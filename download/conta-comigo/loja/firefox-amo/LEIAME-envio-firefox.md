@@ -1,8 +1,8 @@
-# Envio ao Firefox Add-ons (AMO) — Conta Comigo v2.8.1
+# Envio ao Firefox Add-ons (AMO) — Conta Comigo v2.8.2
 
 ## 1. O arquivo a enviar
 
-`download/conta-comigo-firefox-2.8.1.zip` (≈ 173 KB, `manifest.json` na raiz)
+`download/conta-comigo-firefox-2.8.2.zip` (≈ 34 MB, `manifest.json` na raiz)
 
 Gerado por `python3 scripts/build_packages.py`. Não contém `demo.html`, `web/`
 nem `loja/`. Não há minificação, transpilação nem bibliotecas de terceiros, então
@@ -93,7 +93,7 @@ Validado em 27/10/2026, numa versão anterior, e **não refeito na 2.8.1**:
 
 1. <https://addons.mozilla.org/developers/> → **Enviar um novo complemento**.
 2. Distribuição: **"Neste site"** (listado publicamente).
-3. Enviar `conta-comigo-firefox-2.8.1.zip`. A validação deve terminar sem erros
+3. Enviar `conta-comigo-firefox-2.8.2.zip`. A validação deve terminar sem erros
    (com os avisos de `innerHTML`).
 4. Código-fonte: **Não** (ver item 1).
 5. Preencher a listagem com `listagem-firefox-amo.md` (pt-BR; en e es opcionais).
@@ -105,7 +105,7 @@ Validado em 27/10/2026, numa versão anterior, e **não refeito na 2.8.1**:
    texto em vez de um endereço, colar o de `../politica-de-privacidade.md`.
 9. Notas para o revisor: colar o texto do item 6 abaixo. A última linha dele diz
    "Tested on Firefox ESR 128.0", e esse teste é de 27/10/2026, numa versão
-   anterior: carregue o pacote da 2.8.1 no Firefox 128 e jogue uma rodada antes
+   anterior: carregue o pacote da 2.8.2 no Firefox 128 e jogue uma rodada antes
    de enviar, ou tire a linha.
 10. Enviar para revisão. Extensão nova costuma passar por revisão manual.
 

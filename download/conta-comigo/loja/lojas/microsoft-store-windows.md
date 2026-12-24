@@ -1,6 +1,6 @@
-# Microsoft Store (Windows 10/11) — Conta Comigo 2.8.1
+# Microsoft Store (Windows 10/11) — Conta Comigo 2.8.2
 
-Painel: <https://partner.microsoft.com/dashboard/apps-and-games/overview> · Pacote: o `.msix`/`.appx` gerado por **Actions → Windows (Electron)** (`conta-comigo-windows-2.8.1-x64-loja.appx` e `…-arm64-loja.appx`), não o instalador NSIS.
+Painel: <https://partner.microsoft.com/dashboard/apps-and-games/overview> · Pacote: o `.msix`/`.appx` gerado por **Actions → Windows (Electron)** (`conta-comigo-windows-2.8.2-x64-loja.appx` e `…-arm64-loja.appx`), não o instalador NSIS.
 
 ## Antes de enviar o pacote
 
@@ -44,14 +44,14 @@ Responda **Não** a todas as perguntas de violência, medo, sexo, linguagem impr
 **Nome do produto (≤ 256):** Conta Comigo — Matemática para Crianças  
 _(39 caracteres)_
 
-**Descrição (≤ 10000):** _(2135 caracteres)_
+**Descrição (≤ 10000):** _(2134 caracteres)_
 
 ```text
 O Conta Comigo transforma a prática de matemática em brincadeira para crianças a partir de 4 anos. A raposa mascote narra cada pergunta em voz alta e a criança responde tocando — sem precisar saber ler.
 
 COMO É O JOGO
 • 12 modos que crescem junto com a criança: contar objetos, somar, subtrair, número faltante, comparar quantidades, sequências, dobro e metade, multiplicar, dividir, problemas narrados, dinheiro e troco, e o Mistão, que sorteia tudo junto. Mais o desafio Contra o Tempo.
-• Sem leitura obrigatória: cada pergunta é narrada em voz alta (com as vozes instaladas no aparelho) e os objetos podem ser tocados para contar de um em um.
+• Sem leitura obrigatória: cada pergunta é narrada em voz alta (com vozes gravadas que vêm no jogo) e os objetos podem ser tocados para contar de um em um.
 • A dificuldade se adapta à criança e também pode ser fixada em 5 níveis, ou descoberta numa avaliação inicial.
 • Os erros viram material de estudo: as questões perdidas voltam em revisões espaçadas até serem dominadas.
 
@@ -98,10 +98,10 @@ Matemática de brincar para crianças de 4 a 8 anos: contar, somar, comparar, di
 
 **Palavras-chave (até 7, cada uma ≤ 30):** matemática infantil; jogo educativo; contar; somar e subtrair; crianças; offline; pré-escola
 
-**Novidades desta versão (≤ 1500):** _(459 caracteres)_
+**Novidades desta versão (≤ 1500):** _(515 caracteres)_
 
 ```text
-Novidades da 2.8.1: vozes gravadas, feminina e masculina; acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
+Novidades da 2.8.2: vozes gravadas novas, feminina e masculina, agora também nas histórias e no dinheiro. Também: acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
 ```
 
 **Notas para a certificação (≤ 2000):** _(796 caracteres)_
@@ -122,7 +122,7 @@ Count With Me turns math practice into playtime for children aged 4 and up. The 
 
 HOW IT PLAYS
 • 12 game modes that grow with the child: counting objects, addition, subtraction, missing numbers, comparing quantities, sequences, doubles and halves, multiplication, division, story problems, money and change, and the Mix-up mode that draws them all together. Plus a Beat the Clock challenge.
-• No reading required: every question is spoken aloud (using the voices installed on the device) and objects can be tapped to count one by one.
+• No reading required: every question is spoken aloud (with recorded voices included in the app) and objects can be tapped to count one by one.
 • Difficulty adapts to the child and can also be locked across 5 levels, or found with an initial assessment.
 • Mistakes become study material: missed questions return in spaced review rounds until they are mastered.
 
@@ -169,10 +169,10 @@ Playful math for children aged 4 to 8: counting, addition, comparing, money and 
 
 **Palavras-chave (até 7, cada uma ≤ 30):** kids math; educational game; counting; addition; children; offline; preschool
 
-**Novidades desta versão (≤ 1500):** _(424 caracteres)_
+**Novidades desta versão (≤ 1500):** _(472 caracteres)_
 
 ```text
-What's new in 2.8.1: recorded female and male voices; accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
+What's new in 2.8.2: new recorded female and male voices, now also in story problems and money. Also: accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
 ```
 
 **Notas para a certificação (≤ 2000):** _(790 caracteres)_
@@ -186,14 +186,14 @@ There is no login, account or external service needed to test: open the app, tap
 **Nome do produto (≤ 256):** Cuenta Conmigo — Matemática para Niños  
 _(38 caracteres)_
 
-**Descrição (≤ 10000):** _(2150 caracteres)_
+**Descrição (≤ 10000):** _(2148 caracteres)_
 
 ```text
 Cuenta Conmigo convierte la práctica de la matemática en un juego para niños desde los 4 años. La zorra mascota narra cada pregunta en voz alta y el niño responde tocando, sin necesidad de saber leer.
 
 CÓMO SE JUEGA
 • 12 modos que crecen con el niño: contar objetos, sumar, restar, número faltante, comparar cantidades, secuencias, doble y mitad, multiplicar, dividir, problemas narrados, dinero y vuelto, y la Mezcla, que sortea todo junto. Más el desafío Contra el Reloj.
-• Sin lectura obligatoria: cada pregunta se narra en voz alta (con las voces instaladas en el dispositivo) y los objetos se pueden tocar para contar uno por uno.
+• Sin lectura obligatoria: cada pregunta se narra en voz alta (con voces grabadas incluidas en el juego) y los objetos se pueden tocar para contar uno por uno.
 • La dificultad se adapta al niño y también se puede fijar en 5 niveles, o descubrir con una evaluación inicial.
 • Los errores se convierten en material de estudio: las preguntas falladas vuelven en repasos espaciados hasta dominarlas.
 
@@ -240,10 +240,10 @@ Matemática lúdica para niños de 4 a 8 años: contar, sumar, comparar, dinero 
 
 **Palavras-chave (até 7, cada uma ≤ 30):** matemática niños; juego educativo; contar; sumar y restar; niños; sin conexión; preescolar
 
-**Novidades desta versão (≤ 1500):** _(474 caracteres)_
+**Novidades desta versão (≤ 1500):** _(543 caracteres)_
 
 ```text
-Novedades de la 2.8.1: voces grabadas, femenina y masculina; accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
+Novedades de la 2.8.2: nuevas voces grabadas, femenina y masculina, ahora también en los problemas narrados y el dinero. También: accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
 ```
 
 **Notas para a certificação (≤ 2000):** _(851 caracteres)_

@@ -1,6 +1,6 @@
-# Google Play — Conta Comigo 2.8.1 (Android)
+# Google Play — Conta Comigo 2.8.2 (Android)
 
-Painel: <https://play.google.com/console> · Pacote: o **AAB** gerado por *Actions → Android (Capacitor)* (`conta-comigo-android-2.8.1`), assinado com a chave de upload. Ative o **Play App Signing**. O jogo vai dentro do AAB: o app não depende do site no ar.
+Painel: <https://play.google.com/console> · Pacote: o **AAB** gerado por *Actions → Android (Capacitor)* (`conta-comigo-android-2.8.2`), assinado com a chave de upload. Ative o **Play App Signing**. O jogo vai dentro do AAB: o app não depende do site no ar.
 
 ## Antes do primeiro envio (obrigatório)
 
@@ -20,7 +20,7 @@ Painel: <https://play.google.com/console> · Pacote: o **AAB** gerado por *Actio
 | URL da política de privacidade | https://klivfy.github.io/Conta-Comigo/politica-de-privacidade.html |
 | Site | https://klivfy.github.io/Conta-Comigo/ |
 | E-mail de contato (obrigatório, público) | **preencher com o e-mail de suporte da Klivfy** |
-| Versão (versionName / versionCode) | 2.8.1 / 281 |
+| Versão (versionName / versionCode) | 2.8.2 / 282 |
 | minSdk / targetSdk | 26 (Android 8.0; mínimo do Capacitor 9) / 37 |
 
 ## Conteúdo do app (Política → Conteúdo do app)
@@ -66,14 +66,14 @@ _(25 caracteres)_
 **Descrição curta (≤ 80):** Matemática de brincar para crianças de 4 a 8 anos. Offline e sem anúncios.  
 _(74 caracteres)_
 
-**Descrição completa (≤ 4000):** _(2051 caracteres)_
+**Descrição completa (≤ 4000):** _(2050 caracteres)_
 
 ```text
 O Conta Comigo transforma a prática de matemática em brincadeira para crianças a partir de 4 anos. A raposa mascote narra cada pergunta em voz alta e a criança responde tocando — sem precisar saber ler.
 
 COMO É O JOGO
 • 12 modos que crescem junto com a criança: contar objetos, somar, subtrair, número faltante, comparar quantidades, sequências, dobro e metade, multiplicar, dividir, problemas narrados, dinheiro e troco, e o Mistão, que sorteia tudo junto. Mais o desafio Contra o Tempo.
-• Sem leitura obrigatória: cada pergunta é narrada em voz alta (com as vozes instaladas no aparelho) e os objetos podem ser tocados para contar de um em um.
+• Sem leitura obrigatória: cada pergunta é narrada em voz alta (com vozes gravadas que vêm no jogo) e os objetos podem ser tocados para contar de um em um.
 • A dificuldade se adapta à criança e também pode ser fixada em 5 níveis, ou descoberta numa avaliação inicial.
 • Os erros viram material de estudo: as questões perdidas voltam em revisões espaçadas até serem dominadas.
 
@@ -100,10 +100,10 @@ NO ANDROID
 • O texto acompanha o tamanho de fonte do sistema.
 ```
 
-**O que há de novo (≤ 500):** _(459 caracteres)_
+**O que há de novo (≤ 500):** _(226 caracteres)_
 
 ```text
-Novidades da 2.8.1: vozes gravadas, feminina e masculina; acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
+Novidades da 2.8.2: vozes gravadas novas, feminina e masculina, agora também nas histórias e no dinheiro. Também: contraste revisado em todos os temas, textos maiores, dica mais clara e botões melhores para o controle por voz.
 ```
 
 ## English (`en-US`)
@@ -121,7 +121,7 @@ Count With Me turns math practice into playtime for children aged 4 and up. The 
 
 HOW IT PLAYS
 • 12 game modes that grow with the child: counting objects, addition, subtraction, missing numbers, comparing quantities, sequences, doubles and halves, multiplication, division, story problems, money and change, and the Mix-up mode that draws them all together. Plus a Beat the Clock challenge.
-• No reading required: every question is spoken aloud (using the voices installed on the device) and objects can be tapped to count one by one.
+• No reading required: every question is spoken aloud (with recorded voices included in the app) and objects can be tapped to count one by one.
 • Difficulty adapts to the child and can also be locked across 5 levels, or found with an initial assessment.
 • Mistakes become study material: missed questions return in spaced review rounds until they are mastered.
 
@@ -148,10 +148,10 @@ ON ANDROID
 • Text follows the system font size.
 ```
 
-**O que há de novo (≤ 500):** _(424 caracteres)_
+**O que há de novo (≤ 500):** _(210 caracteres)_
 
 ```text
-What's new in 2.8.1: recorded female and male voices; accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
+What's new in 2.8.2: new recorded female and male voices, now also in story problems and money. Also: better contrast in every theme, larger text, a clearer hint and buttons that work better with voice control.
 ```
 
 ## Español (`es-419`)
@@ -162,14 +162,14 @@ _(26 caracteres)_
 **Descrição curta (≤ 80):** Matemática lúdica de 4 a 8 años. Sin conexión y sin anuncios.  
 _(61 caracteres)_
 
-**Descrição completa (≤ 4000):** _(2062 caracteres)_
+**Descrição completa (≤ 4000):** _(2060 caracteres)_
 
 ```text
 Cuenta Conmigo convierte la práctica de la matemática en un juego para niños desde los 4 años. La zorra mascota narra cada pregunta en voz alta y el niño responde tocando, sin necesidad de saber leer.
 
 CÓMO SE JUEGA
 • 12 modos que crecen con el niño: contar objetos, sumar, restar, número faltante, comparar cantidades, secuencias, doble y mitad, multiplicar, dividir, problemas narrados, dinero y vuelto, y la Mezcla, que sortea todo junto. Más el desafío Contra el Reloj.
-• Sin lectura obligatoria: cada pregunta se narra en voz alta (con las voces instaladas en el dispositivo) y los objetos se pueden tocar para contar uno por uno.
+• Sin lectura obligatoria: cada pregunta se narra en voz alta (con voces grabadas incluidas en el juego) y los objetos se pueden tocar para contar uno por uno.
 • La dificultad se adapta al niño y también se puede fijar en 5 niveles, o descubrir con una evaluación inicial.
 • Los errores se convierten en material de estudio: las preguntas falladas vuelven en repasos espaciados hasta dominarlas.
 
@@ -196,10 +196,10 @@ EN ANDROID
 • El texto sigue el tamaño de fuente del sistema.
 ```
 
-**O que há de novo (≤ 500):** _(474 caracteres)_
+**O que há de novo (≤ 500):** _(242 caracteres)_
 
 ```text
-Novedades de la 2.8.1: voces grabadas, femenina y masculina; accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
+Novedades de la 2.8.2: nuevas voces grabadas, femenina y masculina, ahora también en los problemas narrados y el dinero. También: mejor contraste en todos los temas, texto más grande, pista más clara y botones mejores para el control por voz.
 ```
 
 ## Checklist de envio

@@ -1,16 +1,20 @@
 # Conta Comigo — Arquivos gerados
 
 Extensão de navegador (Chrome + Firefox) de matemática lúdica para crianças a partir de 4 anos.
-Versão atual: **v2.8.1**
+Versão atual: **v2.8.2**
 
 ## ⚠️ A extensão parece igual? Como atualizar e confirmar
 
-Versões carregadas manualmente **não se atualizam sozinhas** — se o jogo parece o de antes, o navegador provavelmente ainda está com a build antiga. Para confirmar em 1 segundo: abra o jogo e olhe o **topo da tela** — desde a v2.4.1 há um **selo de versão** (ex.: `v2.8.1`) ao lado de 🔥. Sem selo = build anterior à 2.4.1.
+Versões carregadas manualmente **não se atualizam sozinhas** — se o jogo parece o de antes, o navegador provavelmente ainda está com a build antiga. Para confirmar em 1 segundo: abra o jogo e olhe o **topo da tela** — desde a v2.4.1 há um **selo de versão** (ex.: `v2.8.2`) ao lado de 🔥. Sem selo = build anterior à 2.4.1.
 
 **Importante sobre o progresso:** recarregar a extensão (botão ↻ em `chrome://extensions`) **preserva** estrelas, conquistas e perfis; **remover e reinstalar apaga**. Antes de remover, salve um **backup datado** pelo 💾 da tela de Conquistas ou pelo painel dos responsáveis; depois restaure em *Dados → Restaurar em outro aparelho*.
 
 **Atualizar (Chrome/Edge/Brave):** com a extensão ainda instalada, clique em ↻ Recarregar no cartão da extensão e escolha a pasta nova descompactada (preserva tudo). Ou: salvar o backup → remover → carregar o zip novo → restaurar o backup.
 **Atualizar (Firefox):** `about:debugging#/runtime/this-firefox` → *Recarregar*.
+
+## Novidades da v2.8.2
+
+- **Vozes gravadas novas** (feminina e masculina, geradas com o Kokoro-82M), agora também nas histórias e no dinheiro.
 
 ## Novidades da v2.8.1
 
@@ -67,9 +71,9 @@ Versões carregadas manualmente **não se atualizam sozinhas** — se o jogo par
 
 | Arquivo | Uso |
 |---|---|
-| `conta-comigo-chrome-2.8.1.zip` | Pacote para Chrome/Edge/Brave (Manifest V3, service worker) |
-| `conta-comigo-firefox-2.8.1.zip` | Pacote para Firefox computador **e Android** (event page + `gecko_android` 128+) |
-| `conta-comigo-pwa-2.8.1.zip` | **Web/PWA** (computador, Android e iPhone): instalável e offline, com convite para instalar. No Android e no iPhone também existe o app local das lojas |
+| `conta-comigo-chrome-2.8.2.zip` | Pacote para Chrome/Edge/Brave (Manifest V3, service worker) |
+| `conta-comigo-firefox-2.8.2.zip` | Pacote para Firefox computador **e Android** (event page + `gecko_android` 128+) |
+| `conta-comigo-pwa-2.8.2.zip` | **Web/PWA** (computador, Android e iPhone): instalável e offline, com convite para instalar. No Android e no iPhone também existe o app local das lojas |
 
 - Instalação e novidades: abra `conta-comigo/demo.html` no navegador.
 - Pasta `conta-comigo/` = fonte única (build Chromium). As pastas `conta-comigo-firefox/` e `conta-comigo-pwa/` são geradas por `python scripts/build_packages.py` e `python scripts/build_pwa.py` e não ficam no Git.

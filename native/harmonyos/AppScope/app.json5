@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "com.klivfy.conta.comigo.matematica",
     "vendor": "Klivfy Tecnologia e Consultoria em TI LTDA",
-    "versionCode": 281,
-    "versionName": "2.8.1",
+    "versionCode": 282,
+    "versionName": "2.8.2",
     "icon": "$media:app_icon",
     "label": "$string:app_name"
   }

@@ -1,6 +1,6 @@
-# Apple App Store (iPhone e iPad): Conta Comigo 2.8.1
+# Apple App Store (iPhone e iPad): Conta Comigo 2.8.2
 
-Painel: <https://appstoreconnect.apple.com> · Pacote: *Archive* do Xcode do projeto `native/ios` (ou um job de CI com assinatura, que ainda não existe) enviado ao TestFlight. Identificador `com.klivfy.conta.comigo.matematica`, versão **2.8.1**, build **1**, iOS **15.0** ou mais novo, iPhone e iPad. O jogo vai dentro do app: não depende do site no ar.
+Painel: <https://appstoreconnect.apple.com> · Pacote: *Archive* do Xcode do projeto `native/ios` (ou um job de CI com assinatura, que ainda não existe) enviado ao TestFlight. Identificador `com.klivfy.conta.comigo.matematica`, versão **2.8.2**, build **1**, iOS **15.0** ou mais novo, iPhone e iPad. O jogo vai dentro do app: não depende do site no ar.
 
 ## Bloqueios antes de enviar (leia primeiro)
 
@@ -65,14 +65,14 @@ _(29 caracteres)_
 Matemática de brincar para crianças de 4 a 8 anos, com perguntas narradas em voz alta. Funciona sem internet, sem anúncios e sem coleta de dados.
 ```
 
-**Descrição (≤ 4000):** _(2042 caracteres)_
+**Descrição (≤ 4000):** _(2041 caracteres)_
 
 ```text
 O Conta Comigo transforma a prática de matemática em brincadeira para crianças a partir de 4 anos. A raposa mascote narra cada pergunta em voz alta e a criança responde tocando — sem precisar saber ler.
 
 COMO É O JOGO
 • 12 modos que crescem junto com a criança: contar objetos, somar, subtrair, número faltante, comparar quantidades, sequências, dobro e metade, multiplicar, dividir, problemas narrados, dinheiro e troco, e o Mistão, que sorteia tudo junto. Mais o desafio Contra o Tempo.
-• Sem leitura obrigatória: cada pergunta é narrada em voz alta (com as vozes instaladas no aparelho) e os objetos podem ser tocados para contar de um em um.
+• Sem leitura obrigatória: cada pergunta é narrada em voz alta (com vozes gravadas que vêm no jogo) e os objetos podem ser tocados para contar de um em um.
 • A dificuldade se adapta à criança e também pode ser fixada em 5 níveis, ou descoberta numa avaliação inicial.
 • Os erros viram material de estudo: as questões perdidas voltam em revisões espaçadas até serem dominadas.
 
@@ -105,10 +105,10 @@ NO IPHONE E NO IPAD
 crianças,contar,somar,subtrair,educativo,pré-escola,números,tabuada,dinheiro,infantil,jogo,offline
 ```
 
-**Novidades desta versão (≤ 4000):** _(451 caracteres; na primeira versão do app a Apple não mostra este campo)_
+**Novidades desta versão (≤ 4000):** _(507 caracteres; na primeira versão do app a Apple não mostra este campo)_
 
 ```text
-Novidades da 2.8.1: vozes gravadas, feminina e masculina; acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
+Novidades da 2.8.2: vozes gravadas novas, feminina e masculina, agora também nas histórias e no dinheiro. Também: acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
 ```
 
 
@@ -133,7 +133,7 @@ Count With Me turns math practice into playtime for children aged 4 and up. The 
 
 HOW IT PLAYS
 • 12 game modes that grow with the child: counting objects, addition, subtraction, missing numbers, comparing quantities, sequences, doubles and halves, multiplication, division, story problems, money and change, and the Mix-up mode that draws them all together. Plus a Beat the Clock challenge.
-• No reading required: every question is spoken aloud (using the voices installed on the device) and objects can be tapped to count one by one.
+• No reading required: every question is spoken aloud (with recorded voices included in the app) and objects can be tapped to count one by one.
 • Difficulty adapts to the child and can also be locked across 5 levels, or found with an initial assessment.
 • Mistakes become study material: missed questions return in spaced review rounds until they are mastered.
 
@@ -166,10 +166,10 @@ ON IPHONE AND IPAD
 kids,counting,addition,subtraction,educational,preschool,numbers,money,times tables,offline,toddler
 ```
 
-**Novidades desta versão (≤ 4000):** _(471 caracteres; na primeira versão do app a Apple não mostra este campo)_
+**Novidades desta versão (≤ 4000):** _(519 caracteres; na primeira versão do app a Apple não mostra este campo)_
 
 ```text
-What's new in 2.8.1: recorded female and male voices; accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
+What's new in 2.8.2: new recorded female and male voices, now also in story problems and money. Also: accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
 ```
 
 
@@ -187,14 +187,14 @@ _(22 caracteres)_
 Matemática lúdica de 4 a 8 años, con preguntas narradas en voz alta. Funciona sin conexión, sin anuncios y sin recopilar datos.
 ```
 
-**Descrição (≤ 4000):** _(2061 caracteres)_
+**Descrição (≤ 4000):** _(2059 caracteres)_
 
 ```text
 Cuenta Conmigo convierte la práctica de la matemática en un juego para niños desde los 4 años. La zorra mascota narra cada pregunta en voz alta y el niño responde tocando, sin necesidad de saber leer.
 
 CÓMO SE JUEGA
 • 12 modos que crecen con el niño: contar objetos, sumar, restar, número faltante, comparar cantidades, secuencias, doble y mitad, multiplicar, dividir, problemas narrados, dinero y vuelto, y la Mezcla, que sortea todo junto. Más el desafío Contra el Reloj.
-• Sin lectura obligatoria: cada pregunta se narra en voz alta (con las voces instaladas en el dispositivo) y los objetos se pueden tocar para contar uno por uno.
+• Sin lectura obligatoria: cada pregunta se narra en voz alta (con voces grabadas incluidas en el juego) y los objetos se pueden tocar para contar uno por uno.
 • La dificultad se adapta al niño y también se puede fijar en 5 niveles, o descubrir con una evaluación inicial.
 • Los errores se convierten en material de estudio: las preguntas falladas vuelven en repasos espaciados hasta dominarlas.
 
@@ -227,10 +227,10 @@ EN IPHONE Y IPAD
 niños,contar,sumar,restar,educativo,preescolar,números,tablas,dinero,infantil,juego,sin conexión
 ```
 
-**Novidades desta versão (≤ 4000):** _(500 caracteres; na primeira versão do app a Apple não mostra este campo)_
+**Novidades desta versão (≤ 4000):** _(569 caracteres; na primeira versão do app a Apple não mostra este campo)_
 
 ```text
-Novedades de la 2.8.1: voces grabadas, femenina y masculina; accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
+Novedades de la 2.8.2: nuevas voces grabadas, femenina y masculina, ahora también en los problemas narrados y el dinero. También: accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
 ```
 
 
@@ -251,7 +251,7 @@ PARENTS' AREA: tap the gear icon. The app first shows the same parental gate and
 
 PURCHASES: there are no in-app purchases. The in-game shop uses stars earned by playing.
 
-VOICE AND HAPTICS: questions are read aloud with the device's AVSpeechSynthesizer voices (check that the ringer/volume is on). On iPhone, a light haptic plays on correct answers; parents can turn it off in the panel.
+VOICE AND HAPTICS: questions are read aloud with recorded audio included in the app (the device's AVSpeechSynthesizer voices are the fallback) (check that the ringer/volume is on). On iPhone, a light haptic plays on correct answers; parents can turn it off in the panel.
 
 PERMISSIONS: the app does not request any permission.
 

@@ -1,6 +1,6 @@
-# Chrome Web Store — Conta Comigo 2.8.1
+# Chrome Web Store — Conta Comigo 2.8.2
 
-Painel: <https://chrome.google.com/webstore/devconsole> · Pacote: `download/conta-comigo-chrome-2.8.1.zip` (envie o zip **sem** descompactar).
+Painel: <https://chrome.google.com/webstore/devconsole> · Pacote: `download/conta-comigo-chrome-2.8.2.zip` (envie o zip **sem** descompactar).
 
 ## Dados gerais (iguais nos 3 idiomas)
 
@@ -44,14 +44,14 @@ _(39 caracteres)_
 **Resumo (vem do manifest) (≤ 132):** Jogo de matemática para crianças de 4 anos+: 12 modos lúdicos com narração em voz alta. Offline, sem anúncios e sem coleta de dados.  
 _(132 caracteres)_
 
-**Descrição detalhada (≤ 16000):** _(2159 caracteres)_
+**Descrição detalhada (≤ 16000):** _(2158 caracteres)_
 
 ```text
 O Conta Comigo transforma a prática de matemática em brincadeira para crianças a partir de 4 anos. A raposa mascote narra cada pergunta em voz alta e a criança responde tocando — sem precisar saber ler. Clique no ícone da extensão e o jogo abre em tela cheia.
 
 COMO É O JOGO
 • 12 modos que crescem junto com a criança: contar objetos, somar, subtrair, número faltante, comparar quantidades, sequências, dobro e metade, multiplicar, dividir, problemas narrados, dinheiro e troco, e o Mistão, que sorteia tudo junto. Mais o desafio Contra o Tempo.
-• Sem leitura obrigatória: cada pergunta é narrada em voz alta (com as vozes instaladas no aparelho) e os objetos podem ser tocados para contar de um em um.
+• Sem leitura obrigatória: cada pergunta é narrada em voz alta (com vozes gravadas que vêm no jogo) e os objetos podem ser tocados para contar de um em um.
 • A dificuldade se adapta à criança e também pode ser fixada em 5 níveis, ou descoberta numa avaliação inicial.
 • Os erros viram material de estudo: as questões perdidas voltam em revisões espaçadas até serem dominadas.
 
@@ -89,13 +89,13 @@ Jogo de matemática para crianças de 4 a 8 anos: perguntas narradas em voz alta
 A permissão "storage" é usada somente para salvar, no próprio navegador, o progresso, os perfis e as preferências do jogo (e, se os responsáveis ativarem, espelhá-los pela conta do navegador). Nada é enviado a servidores. A extensão não pede host, abas, histórico nem rede.
 ```
 
-**Nota sobre a nova aba (para a descrição ou para a revisão) (≤ 1000):** _(220 caracteres)_
+**Nota sobre a nova aba (para a descrição ou para a revisão) (≤ 1000):** _(276 caracteres)_
 
 ```text
 A extensão substitui a nova aba (chrome_url_overrides) por um desafio rápido de matemática que também funciona como atalho para o jogo completo. É uma função declarada na descrição e pode ser desligada na própria página.
 ```
 
-**Notas da versão:** Novidades da 2.8.1: vozes gravadas, feminina e masculina; acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
+**Notas da versão:** Novidades da 2.8.2: vozes gravadas novas, feminina e masculina, agora também nas histórias e no dinheiro. Também: acessibilidade e legibilidade. Contraste revisado em todos os temas e no alto contraste (título, dica, foco do teclado e bordas). Textos maiores no painel dos responsáveis, na loja e nas conquistas. Os botões passam a ter nomes que começam pelo texto que aparece, para o controle por voz. A dica ganhou contorno tracejado e lâmpada. O mapa de domínio mostra um aviso único antes das primeiras rodadas.
 
 
 ## English
@@ -113,7 +113,7 @@ Count With Me turns math practice into playtime for children aged 4 and up. The 
 
 HOW IT PLAYS
 • 12 game modes that grow with the child: counting objects, addition, subtraction, missing numbers, comparing quantities, sequences, doubles and halves, multiplication, division, story problems, money and change, and the Mix-up mode that draws them all together. Plus a Beat the Clock challenge.
-• No reading required: every question is spoken aloud (using the voices installed on the device) and objects can be tapped to count one by one.
+• No reading required: every question is spoken aloud (with recorded voices included in the app) and objects can be tapped to count one by one.
 • Difficulty adapts to the child and can also be locked across 5 levels, or found with an initial assessment.
 • Mistakes become study material: missed questions return in spaced review rounds until they are mastered.
 
@@ -151,13 +151,13 @@ A math game for children aged 4 to 8: spoken questions that kids answer by tappi
 The "storage" permission is used only to save the game's progress, profiles and preferences in the browser itself (and, if the parents turn it on, mirror them through the browser account). Nothing is sent to servers. The extension requests no host, tabs, history or network permissions.
 ```
 
-**Nota sobre a nova aba (para a descrição ou para a revisão) (≤ 1000):** _(213 caracteres)_
+**Nota sobre a nova aba (para a descrição ou para a revisão) (≤ 1000):** _(261 caracteres)_
 
 ```text
 The extension replaces the new tab page (chrome_url_overrides) with a quick math challenge that doubles as a shortcut to the full game. This is declared in the description and can be turned off on the page itself.
 ```
 
-**Notas da versão:** What's new in 2.8.1: recorded female and male voices; accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
+**Notas da versão:** What's new in 2.8.2: new recorded female and male voices, now also in story problems and money. Also: accessibility and readability. Contrast checked in every theme and in high contrast (title, hint, keyboard focus and borders). Larger text in the parents' panel, the shop and achievements. Button names now start with the text on screen, so voice control works. The hint gets a dashed outline and a light bulb. The mastery map shows a single note before the first rounds.
 
 
 ## Español
@@ -168,14 +168,14 @@ _(38 caracteres)_
 **Resumo (vem do manifest) (≤ 132):** Juego de matemática para niños desde 4 años: 12 modos con preguntas narradas. Sin conexión, sin anuncios y sin recopilar datos.  
 _(127 caracteres)_
 
-**Descrição detalhada (≤ 16000):** _(2199 caracteres)_
+**Descrição detalhada (≤ 16000):** _(2197 caracteres)_
 
 ```text
 Cuenta Conmigo convierte la práctica de la matemática en un juego para niños desde los 4 años. La zorra mascota narra cada pregunta en voz alta y el niño responde tocando, sin necesidad de saber leer. Haz clic en el icono de la extensión y el juego se abre a pantalla completa.
 
 CÓMO SE JUEGA
 • 12 modos que crecen con el niño: contar objetos, sumar, restar, número faltante, comparar cantidades, secuencias, doble y mitad, multiplicar, dividir, problemas narrados, dinero y vuelto, y la Mezcla, que sortea todo junto. Más el desafío Contra el Reloj.
-• Sin lectura obligatoria: cada pregunta se narra en voz alta (con las voces instaladas en el dispositivo) y los objetos se pueden tocar para contar uno por uno.
+• Sin lectura obligatoria: cada pregunta se narra en voz alta (con voces grabadas incluidas en el juego) y los objetos se pueden tocar para contar uno por uno.
 • La dificultad se adapta al niño y también se puede fijar en 5 niveles, o descubrir con una evaluación inicial.
 • Los errores se convierten en material de estudio: las preguntas falladas vuelven en repasos espaciados hasta dominarlas.
 
@@ -213,13 +213,13 @@ Un juego de matemática para niños de 4 a 8 años: preguntas narradas en voz al
 El permiso "storage" se usa solo para guardar en el propio navegador el progreso, los perfiles y las preferencias del juego (y, si las familias lo activan, reflejarlos por la cuenta del navegador). No se envía nada a servidores. La extensión no pide hosts, pestañas, historial ni red.
 ```
 
-**Nota sobre a nova aba (para a descrição ou para a revisão) (≤ 1000):** _(216 caracteres)_
+**Nota sobre a nova aba (para a descrição ou para a revisão) (≤ 1000):** _(285 caracteres)_
 
 ```text
 La extensión reemplaza la nueva pestaña (chrome_url_overrides) por un desafío rápido de matemática que también sirve de atajo al juego completo. Está declarado en la descripción y se puede apagar en la propia página.
 ```
 
-**Notas da versão:** Novedades de la 2.8.1: voces grabadas, femenina y masculina; accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
+**Notas da versão:** Novedades de la 2.8.2: nuevas voces grabadas, femenina y masculina, ahora también en los problemas narrados y el dinero. También: accesibilidad y legibilidad. Contraste revisado en todos los temas y en alto contraste (título, pista, foco del teclado y bordes). Texto más grande en el panel de los responsables, la tienda y los logros. Los nombres de los botones empiezan por el texto visible, para el control por voz. La pista tiene un contorno discontinuo y una bombilla. El mapa de dominio muestra un solo aviso antes de las primeras rondas.
 
 
 ## Checklist de envio
